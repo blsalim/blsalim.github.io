@@ -1,0 +1,210 @@
+{
+  "design-01": {
+    "kind": "image",
+    "stamp": 1796631279819.5762,
+    "w": 3840,
+    "h": 4800,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "color": "#280808"
+  },
+  "design-02": {
+    "kind": "image",
+    "stamp": 1796631285351.943,
+    "w": 3840,
+    "h": 4800,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "color": "#281808"
+  },
+  "design-03": {
+    "kind": "image",
+    "stamp": 1796631290552.2095,
+    "w": 3840,
+    "h": 4799,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "color": "#080818"
+  },
+  "design-04": {
+    "kind": "image",
+    "stamp": 1796631295837.9956,
+    "w": 3840,
+    "h": 4800,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "color": "#080828"
+  },
+  "design-05": {
+    "kind": "image",
+    "stamp": 1796631301408.5986,
+    "w": 3840,
+    "h": 4800,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "color": "#f8f8f8"
+  },
+  "design-06": {
+    "kind": "image",
+    "stamp": 1796631307389.1467,
+    "w": 3840,
+    "h": 4800,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "color": "#e8e8e8"
+  },
+  "design-07": {
+    "kind": "image",
+    "stamp": 1796631312348.328,
+    "w": 3840,
+    "h": 4800,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "color": "#080828"
+  },
+  "design-08": {
+    "kind": "image",
+    "stamp": 1796631317507.6077,
+    "w": 3840,
+    "h": 4800,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "color": "#081818"
+  },
+  "motion-design-01": {
+    "kind": "video",
+    "stamp": 1796631253618.809,
+    "w": 1920,
+    "h": 1080,
+    "duration": 42,
+    "hd": true,
+    "poster": [
+      480,
+      960
+    ],
+    "color": "#181818"
+  },
+  "motion-design-02": {
+    "kind": "video",
+    "stamp": 1796631257892.5874,
+    "w": 1920,
+    "h": 1080,
+    "duration": 30,
+    "hd": true,
+    "poster": [
+      480,
+      960
+    ],
+    "color": "#3868f8"
+  },
+  "motion-design-03": {
+    "kind": "video",
+    "stamp": 1796631262158.8042,
+    "w": 1080,
+    "h": 1920,
+    "duration": 30,
+    "hd": true,
+    "poster": [
+      480,
+      960
+    ],
+    "color": "#f8f8f8"
+  },
+  "video-editing-01": {
+    "kind": "video",
+    "stamp": 1796631230060.7385,
+    "w": 1080,
+    "h": 1920,
+    "duration": 35,
+    "hd": true,
+    "poster": [
+      480,
+      960
+    ],
+    "color": "#b8b8a8"
+  },
+  "video-editing-02": {
+    "kind": "video",
+    "stamp": 1796631234967.5935,
+    "w": 1080,
+    "h": 1920,
+    "duration": 32,
+    "hd": true,
+    "poster": [
+      480,
+      960
+    ],
+    "color": "#384848"
+  },
+  "video-editing-03": {
+    "kind": "video",
+    "stamp": 1796631241273.486,
+    "w": 1080,
+    "h": 1920,
+    "duration": 55,
+    "hd": true,
+    "poster": [
+      480,
+      960
+    ],
+    "color": "#78c8f8"
+  },
+  "video-editing-04": {
+    "kind": "video",
+    "stamp": 1796631244455.1704,
+    "w": 1080,
+    "h": 1920,
+    "duration": 11,
+    "hd": true,
+    "poster": [
+      480,
+      960
+    ],
+    "color": "#385898"
+  },
+  "video-editing-05": {
+    "kind": "video",
+    "stamp": 1796631248423.1538,
+    "w": 1080,
+    "h": 1920,
+    "duration": 23,
+    "hd": true,
+    "poster": [
+      480,
+      960
+    ],
+    "color": "#383838"
+  }
+}
