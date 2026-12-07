@@ -124,3 +124,5 @@
 }
 
 [dir='rtl'] .ico--play, [dir='rtl'] .btn:hover .ico--play { transform: none; }
+
+@media (min-width: 700px) { .feed__meta { inset-inline: 0; margin-inline: auto; width: min(100vw, calc(100svh * 9 / 16)); padding-inline: 22px; } }

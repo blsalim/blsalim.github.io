@@ -43,7 +43,7 @@ const playIco = '<svg class="ico ico--play" viewBox="0 0 24 24" aria-hidden="tru
 function picture(m, base, widths, { sizes, alt, eager, prefix = 'poster-' }) {
   const set = (ext) => widths.map((w) => `${base}/${prefix}${w}.${ext} ${w}w`).join(', ');
   const mid = widths.find((w) => w >= 960) || widths.at(-1);
-  return `<picture>${PREVIEW ? '' : `<source type="image/avif" srcset="${set('avif')}" sizes="${sizes}">`}<source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="${base}/${prefix}${mid}.webp" width="${m.w}" height="${m.h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
+  return `<picture>${PREVIEW ? '' : `<source type="image/avif" srcset="${set('avif')}" sizes="${sizes}">`}<source type="image/webp" srcset="${set('webp')}" sizes="${sizes}"><img src="${base}/${prefix}${mid}.webp" width="${m.w}" height="${m.h}" alt="${alt === null ? '' : esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></picture>`;
 }
 
 function card(w, i, lang, P, { sizes, group, eager = false, cls = '' }) {
@@ -58,10 +58,10 @@ function card(w, i, lang, P, { sizes, group, eager = false, cls = '' }) {
   const common = `class="card card--${m.kind} card--${orient} ${cls}" style="--ar:${ratio};--c:${m.color}" data-group="${group}" data-title="${esc(title)}" data-client="${esc(w.client || '')}" data-cat="${esc(cat?.[lang] || '')}" data-desc="${esc(w.desc?.[lang] || '')}" data-w="${m.w}" data-h="${m.h}"`;
   const meta = `<span class="card__meta"><span class="card__idx">${pad(i + 1)}</span><span class="card__txt"><span class="card__title">${esc(title)}</span><span class="card__sub">${esc(w.client || '')}${w.year ? ` · ${w.year}` : ''}</span></span></span>`;
   if (m.kind === 'video') {
-    const pic = picture(m, base, m.poster, { sizes, alt: title, eager });
+    const pic = picture(m, base, m.poster, { sizes, alt: null, eager });
     return `<button type="button" ${common} data-kind="video" data-preview="${base}/preview.mp4" data-sd="${base}/720.mp4"${m.hd && !PREVIEW ? ` data-hd="${base}/1080.mp4"` : ''} data-poster="${base}/poster-${m.poster.at(-1)}.webp" data-cursor="${t.play}" aria-label="${t.play}: ${esc(title)}"><span class="card__media">${pic}</span><span class="card__badge">${playIco}${orient === 'land' ? '16:9' : orient === 'tall' ? '9:16' : '4:5'} · ${fmtDur(m.duration)}</span>${meta}</button>`;
   }
-  const pic = picture(m, base, m.widths, { sizes, alt: title, eager, prefix: '' });
+  const pic = picture(m, base, m.widths, { sizes, alt: null, eager, prefix: '' });
   const big = m.widths.filter((x) => x >= 960);
   return `<button type="button" ${common} data-kind="image" data-full="${(big.length ? big : m.widths).map((x) => `${base}/${x}.webp ${x}w`).join(', ')}" data-cursor="${t.view}" aria-label="${t.view}: ${esc(title)}"><span class="card__media">${pic}</span>${meta}</button>`;
 }
