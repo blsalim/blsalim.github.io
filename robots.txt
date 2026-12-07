@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blsalim.github.io/sitemap.xml
