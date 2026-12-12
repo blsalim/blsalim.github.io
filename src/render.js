@@ -73,15 +73,15 @@ export function renderHead(lang, P) {
   const t = UI[lang];
   const name = site.name[lang];
   const desc = t.metaDesc(name);
-  const first = works.find((w) => mediaDb[w.media]?.kind === 'image');
-  const og = first ? `${site.url}/media/${first.media}/${mediaDb[first.media].widths.find((x) => x >= 960)}.webp` : '';
+  const og = `${site.url}/og.jpg`;
   const url = lang === 'ar' ? `${site.url}/ar/` : `${site.url}/`;
   const ld = { '@context': 'https://schema.org', '@type': 'Person', name: site.name.en, alternateName: site.name.ar, url: site.url, jobTitle: site.title.en, knowsAbout: ['Graphic Design', 'Video Production', 'Motion Graphics', 'Marketing'], address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' }, sameAs: Object.values(site.profiles).filter(Boolean) };
   return `<title>${esc(name)} — ${esc(site.title[lang])}</title>
     <meta name="description" content="${esc(desc)}">
     <link rel="canonical" href="${url}">
     <link rel="alternate" hreflang="en" href="${site.url}/"><link rel="alternate" hreflang="ar" href="${site.url}/ar/"><link rel="alternate" hreflang="x-default" href="${site.url}/">
-    <meta property="og:type" content="website"><meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">${og ? `<meta property="og:image" content="${og}">` : ''}<meta name="twitter:card" content="summary_large_image">
+    <meta property="og:type" content="website"><meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${lang === 'ar' ? 'ar_JO' : 'en_US'}"><meta name="twitter:image" content="${og}">
+    <link rel="apple-touch-icon" href="${P}apple-touch-icon.png"><link rel="manifest" href="${P}manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="${esc(site.first[lang])}"><meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="${P}fonts/readex-${lang === 'ar' ? 'arabic' : 'latin'}.woff2" as="font" type="font/woff2" crossorigin>
     <script type="application/ld+json">${JSON.stringify(ld)}</script>`;
 }
