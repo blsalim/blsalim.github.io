@@ -13,10 +13,10 @@ const UI = {
     viewWork: 'View work', scroll: 'Scroll', selected: 'Selected Work', all: 'All',
     trusted: 'Brands I’ve created for', areas: 'Areas of expertise', aboutMe: 'About', toolkit: 'Toolkit',
     instagram: 'Instagram', behance: 'Behance', linkedin: 'LinkedIn', youtube: 'YouTube',
-    outroEyebrow: 'That’s a wrap', outro: ['Thanks for', 'watching.'], replay: 'Watch the reels', top: 'Back to top',
+    outroEyebrow: 'That’s a wrap', outro: ['Thanks for', 'watching.'], replay: 'Replay the showcase', top: 'Back to top',
     local: 'Amman', rights: 'All rights reserved.', menu: 'Menu', close: 'Close',
     play: 'Play', view: 'View', prev: 'Previous', next: 'Next', langLabel: 'العربية', langCode: 'AR',
-    swipe: 'Swipe', feed: 'Watch reels', sound: 'Tap for sound', gest: 'Swipe ← → to browse · drag down to close',
+    swipe: 'Swipe', feed: 'Showcase', sound: 'Tap for sound', gest: 'Swipe ← → to browse · drag down to close',
     metaDesc: (n) => `${n} — Head of Production & Design. Selected work in graphic design, video production and motion graphics.`,
   },
   ar: {
@@ -24,10 +24,10 @@ const UI = {
     viewWork: 'شوف الأعمال', scroll: 'انزل', selected: 'أعمال مختارة', all: 'الكل',
     trusted: 'براندات اشتغلت معها', areas: 'مجالات الخبرة', aboutMe: 'عنّي', toolkit: 'الأدوات',
     instagram: 'إنستغرام', behance: 'بيهانس', linkedin: 'لينكدإن', youtube: 'يوتيوب',
-    outroEyebrow: 'وصلنا للآخر', outro: ['شكراً', 'على المشاهدة.'], replay: 'شوف الريلز', top: 'لفوق',
+    outroEyebrow: 'وصلنا للآخر', outro: ['شكراً', 'على المشاهدة.'], replay: 'شوف العرض من جديد', top: 'لفوق',
     local: 'عمّان', rights: 'جميع الحقوق محفوظة.', menu: 'القائمة', close: 'إغلاق',
     play: 'تشغيل', view: 'عرض', prev: 'السابق', next: 'التالي', langLabel: 'English', langCode: 'EN',
-    swipe: 'اسحب', feed: 'شوف الريلز', sound: 'اكبس للصوت', gest: 'اسحب يمين ويسار للتنقل · لتحت للإغلاق',
+    swipe: 'اسحب', feed: 'عرض كامل', sound: 'اكبس للصوت', gest: 'اسحب يمين ويسار للتنقل · لتحت للإغلاق',
     metaDesc: (n) => `${n} — مدير قسم الإنتاج والتصميم. أعمال مختارة بالتصميم الجرافيكي وإنتاج الفيديو والموشن جرافيك.`,
   },
 };
@@ -198,6 +198,7 @@ export function renderBody(lang, P) {
   <div class="feed__list"></div>
   <button type="button" class="feed__close lb__btn" aria-label="${t.close}">✕</button>
   <button type="button" class="feed__sound" aria-pressed="false"><span class="on">${t.sound}</span></button>
+  <span class="feed__count" aria-live="polite"></span>
 </dialog>
 <div class="dock"><button type="button" class="btn btn--ghost" data-feed>${playIco}${t.feed}</button></div>`;
 }

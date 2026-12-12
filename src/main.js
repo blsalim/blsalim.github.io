@@ -5,7 +5,7 @@ const rtl = root.dir === 'rtl';
 const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
-const buzz = (ms = 8) => { try { if (coarse && !reduced && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
+const buzz = (ms = 8) => { try { if (coarse && !reduced && navigator.vibrate && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate(ms); } catch (e) {} };
 const conn = navigator.connection || {};
 const lite = reduced || conn.saveData || /(^|-)2g/.test(conn.effectiveType || '');
 
@@ -357,32 +357,43 @@ if (marq && !reduced && marq.getAnimations) {
   new IntersectionObserver(([e]) => { live = e.isIntersecting; cancelAnimationFrame(raf2); if (live) { last = scrollY; step(); } }).observe(marq);
 }
 
-/* reels feed: full-screen vertical swipe through every video, one plays at a time */
-const feed = $('.feed'), flist = $('.feed__list'), snd = $('.feed__sound');
+/* showcase: full-screen vertical swipe through every work (strongest first), one video plays at a time */
+const feed = $('.feed'), flist = $('.feed__list'), snd = $('.feed__sound'), fcount = $('.feed__count');
 let unmuted = false, fio = null;
 const srcOf = (c) => (hd() && c.dataset.hd) || c.dataset.sd;
 function playItem(s) {
-  const v = s.querySelector('video');
+  if (fcount) fcount.textContent = `${String([...flist.children].indexOf(s) + 1).padStart(2, '0')} / ${String(flist.children.length).padStart(2, '0')}`;
+  feed.classList.toggle('is-img', !s._v);
+  const v = s._v;
+  if (!v) return;
   if (!v.src) v.src = srcOf(s._c);
   v.muted = !unmuted;
   v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
   const n = s.nextElementSibling;
-  const nv = n?.querySelector('video');
+  const nv = n?._v;
   if (nv && !nv.src && !conn.saveData) { nv.preload = 'metadata'; nv.src = srcOf(n._c); }
 }
 function openFeed() {
-  const vids = $$('.work .card[data-kind="video"]');
-  if (!feed || !vids.length) return;
-  flist.replaceChildren(...vids.map((c) => {
+  const top = new Set($$('.hero__reels .card').map((c) => c.dataset.title));
+  const all = $$('.work .card');
+  const items = [...all.filter((c) => top.has(c.dataset.title)), ...all.filter((c) => !top.has(c.dataset.title))];
+  if (!feed || !items.length) return;
+  flist.replaceChildren(...items.map((c) => {
     const s = document.createElement('section');
     s.className = 'feed__item';
     s._c = c;
-    s.innerHTML = '<video playsinline loop preload="none"></video><div class="feed__meta"><p class="feed__title"></p><p class="feed__sub"></p></div><div class="feed__bar"><i></i></div>';
-    const v = s.querySelector('video');
-    v.poster = c.dataset.poster;
+    const isV = c.dataset.kind === 'video';
+    s.innerHTML = (isV ? '<video playsinline loop preload="none"></video>' : '<img alt="" decoding="async" loading="lazy" sizes="100vw">') + '<div class="feed__meta"><p class="feed__title"></p><p class="feed__sub"></p></div>' + (isV ? '<div class="feed__bar"><i></i></div>' : '');
     if (+c.dataset.w > +c.dataset.h) s.classList.add('is-land');
     s.querySelector('.feed__title').textContent = c.dataset.title;
     s.querySelector('.feed__sub').textContent = [c.dataset.client, c.dataset.cat].filter(Boolean).join(' · ');
+    if (!isV) {
+      s.querySelector('img').srcset = c.dataset.full;
+      s.classList.add('feed__item--img');
+      return s;
+    }
+    const v = (s._v = s.querySelector('video'));
+    v.poster = c.dataset.poster;
     const bar = s.querySelector('.feed__bar i');
     v.addEventListener('timeupdate', () => { bar.style.transform = `scaleX(${v.currentTime / (v.duration || 1)})`; });
     s.addEventListener('click', () => {
@@ -401,7 +412,7 @@ function openFeed() {
   buzz(10);
   flist.scrollTop = 0;
   fio = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) playItem(e.target); else e.target.querySelector('video').pause();
+    if (e.isIntersecting) playItem(e.target); else e.target._v?.pause();
   }), { root: flist, threshold: 0.65 });
   [...flist.children].forEach((s) => fio.observe(s));
 }
