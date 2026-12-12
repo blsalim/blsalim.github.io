@@ -11,23 +11,23 @@ const UI = {
   en: {
     work: 'Work', expertise: 'Expertise', about: 'About',
     viewWork: 'View work', scroll: 'Scroll', selected: 'Selected Work', all: 'All',
-    trusted: 'Brands I’ve created for', areas: 'Areas of expertise', aboutMe: 'About', toolkit: 'Toolkit',
+    trusted: 'Brands I work with', areas: 'What I lead', aboutMe: 'About', toolkit: 'Toolkit',
     instagram: 'Instagram', behance: 'Behance', linkedin: 'LinkedIn', youtube: 'YouTube',
     outroEyebrow: 'That’s a wrap', outro: ['Thanks for', 'watching.'], replay: 'Replay the showcase', top: 'Back to top',
     local: 'Amman', rights: 'All rights reserved.', menu: 'Menu', close: 'Close',
     play: 'Play', view: 'View', prev: 'Previous', next: 'Next', langLabel: 'العربية', langCode: 'AR',
-    swipe: 'Swipe', feed: 'Showcase', sound: 'Tap for sound', gest: 'Swipe ← → to browse · drag down to close',
+    swipe: 'Swipe', swipeUp: 'Swipe up for the next work', feed: 'Showcase', sound: 'Tap for sound', gest: 'Swipe ← → to browse · drag down to close',
     metaDesc: (n) => `${n} — Head of Production & Design. Selected work in graphic design, video production and motion graphics.`,
   },
   ar: {
     work: 'الأعمال', expertise: 'الخبرات', about: 'عنّي',
-    viewWork: 'شوف الأعمال', scroll: 'انزل', selected: 'أعمال مختارة', all: 'الكل',
-    trusted: 'براندات اشتغلت معها', areas: 'مجالات الخبرة', aboutMe: 'عنّي', toolkit: 'الأدوات',
+    viewWork: 'تصفّح الأعمال', scroll: 'للأسفل', selected: 'أعمال مختارة', all: 'الكل',
+    trusted: 'علامات تجارية أعمل معها', areas: 'مجالات أقودها', aboutMe: 'عنّي', toolkit: 'الأدوات',
     instagram: 'إنستغرام', behance: 'بيهانس', linkedin: 'لينكدإن', youtube: 'يوتيوب',
-    outroEyebrow: 'وصلنا للآخر', outro: ['شكراً', 'على المشاهدة.'], replay: 'شوف العرض من جديد', top: 'لفوق',
+    outroEyebrow: 'نهاية العرض', outro: ['شكراً', 'على المشاهدة.'], replay: 'إعادة العرض', top: 'للأعلى',
     local: 'عمّان', rights: 'جميع الحقوق محفوظة.', menu: 'القائمة', close: 'إغلاق',
     play: 'تشغيل', view: 'عرض', prev: 'السابق', next: 'التالي', langLabel: 'English', langCode: 'EN',
-    swipe: 'اسحب', feed: 'عرض كامل', sound: 'اكبس للصوت', gest: 'اسحب يمين ويسار للتنقل · لتحت للإغلاق',
+    swipe: 'اسحب', swipeUp: 'اسحب للأعلى للعمل التالي', feed: 'عرض كامل', sound: 'اضغط لتشغيل الصوت', gest: 'اسحب يميناً ويساراً للتنقل · للأسفل للإغلاق',
     metaDesc: (n) => `${n} — مدير قسم الإنتاج والتصميم. أعمال مختارة بالتصميم الجرافيكي وإنتاج الفيديو والموشن جرافيك.`,
   },
 };
@@ -50,11 +50,12 @@ function card(w, i, lang, P, { sizes, group, eager = false, cls = '' }) {
   const t = UI[lang];
   const base = `${P}media/${w.media}`;
   const title = w.title[lang] || w.title.en;
+  const client = typeof w.client === 'object' ? w.client[lang] || w.client.en : w.client || '';
   const cat = site.categories.find((c) => c.id === w.category);
   const ratio = `${m.w}/${m.h}`;
   const orient = m.w > m.h * 1.1 ? 'land' : m.h > m.w * 1.4 ? 'tall' : 'port';
-  const common = `class="card card--${m.kind} card--${orient} ${cls}" style="--ar:${ratio};--c:${m.color}" data-group="${group}" data-title="${esc(title)}" data-client="${esc(w.client || '')}" data-cat="${esc(cat?.[lang] || '')}" data-desc="${esc(w.desc?.[lang] || '')}" data-w="${m.w}" data-h="${m.h}"`;
-  const meta = `<span class="card__meta"><span class="card__idx">${pad(i + 1)}</span><span class="card__txt"><span class="card__title">${esc(title)}</span><span class="card__sub">${esc(w.client || '')}${w.year ? ` · ${w.year}` : ''}</span></span></span>`;
+  const common = `class="card card--${m.kind} card--${orient} ${cls}" style="--ar:${ratio};--c:${m.color}" data-group="${group}" data-title="${esc(title)}" data-client="${esc(client)}" data-cat="${esc(cat?.[lang] || '')}" data-desc="${esc(w.desc?.[lang] || '')}" data-w="${m.w}" data-h="${m.h}"`;
+  const meta = `<span class="card__meta"><span class="card__idx">${pad(i + 1)}</span><span class="card__txt"><span class="card__title">${esc(title)}</span><span class="card__sub">${esc(client)}${w.year ? ` · ${w.year}` : ''}</span></span></span>`;
   if (m.kind === 'video') {
     const pic = picture(m, base, m.poster, { sizes, alt: null, eager });
     return `<button type="button" ${common} data-kind="video" data-preview="${base}/preview.mp4" data-sd="${base}/720.mp4"${m.hd && !PREVIEW ? ` data-hd="${base}/1080.mp4"` : ''} data-poster="${base}/poster-${m.poster.at(-1)}.webp" data-cursor="${t.play}" aria-label="${t.play}: ${esc(title)}"><span class="card__media">${pic}</span><span class="card__badge">${playIco}${orient === 'land' ? '16:9' : orient === 'tall' ? '9:16' : '4:5'} · ${fmtDur(m.duration)}</span>${meta}</button>`;
@@ -90,7 +91,7 @@ export function renderBody(lang, P) {
   const t = UI[lang];
   const other = lang === 'en' ? 'ar' : 'en';
   const otherHref = lang === 'en' ? `${P}ar/` : `${P}`;
-  const featured = works.filter((w) => w.featured && mediaDb[w.media]).slice(0, 4);
+  const featured = works.filter((w) => w.featured && mediaDb[w.media]).sort((a, b) => (+a.featured || 9) - (+b.featured || 9)).slice(0, 4);
   const links = Object.entries(site.profiles).filter(([, h]) => h);
   const nav = [['work', '#work'], ['expertise', '#expertise'], ['about', '#about']];
 
@@ -132,11 +133,11 @@ export function renderBody(lang, P) {
   <section class="hero">
     <div class="hero__meta">
       <span class="pill"><i class="dot dot--still"></i>${esc(site.title[lang])}</span>
-      <span class="hero__loc">${esc(site.location[lang])} · <time class="clock" data-tz="${site.timezone}">--:--</time></span>
+      <span class="hero__loc">${esc(site.location[lang])}</span>
     </div>
-    <h1 class="hero__title"><span class="sr">${esc(site.name[lang])} — ${esc(site.title[lang])}</span>
-      <span class="line" aria-hidden="true"><span>${esc(site.first[lang])}</span></span>
-      <span class="line line--2" aria-hidden="true"><span>${esc(site.last[lang])}</span></span>
+    <h1 class="hero__title">
+      <span class="line"><span>${esc(site.first[lang])}</span></span>
+      <span class="line line--2"><span>${esc(site.last[lang])}</span></span><span class="sr"> — ${esc(site.title[lang])}</span>
     </h1>
     <div class="hero__reels" aria-label="${t.selected}">${featured.map((w, i) => card(w, i, lang, P, { sizes: '(max-width: 640px) 40vw, 18vw', group: 'hero', eager: i < 2, cls: 'reel' })).join('')}</div>
     <div class="hero__bottom">
@@ -184,7 +185,7 @@ export function renderBody(lang, P) {
 
 <footer class="foot">
   <span>© <span class="year">${new Date().getFullYear()}</span> ${esc(site.name[lang])}. ${t.rights}</span>
-  <span>${t.local} · <time class="clock" data-tz="${site.timezone}">--:--</time></span>
+  <span>${esc(site.location[lang])}</span>
   <a href="#top">${t.top} ↑</a>
 </footer>
 
@@ -197,7 +198,8 @@ export function renderBody(lang, P) {
 <dialog class="feed" aria-label="${t.feed}">
   <div class="feed__list"></div>
   <button type="button" class="feed__close lb__btn" aria-label="${t.close}">✕</button>
-  <button type="button" class="feed__sound" aria-pressed="false"><span class="on">${t.sound}</span></button>
+  <button type="button" class="feed__sound" aria-pressed="false" aria-label="${t.sound}"><span class="on">${t.sound}</span></button>
+  <p class="feed__hint" aria-hidden="true">${t.swipeUp}</p>
   <span class="feed__count" aria-live="polite"></span>
 </dialog>
 <div class="dock"><button type="button" class="btn btn--ghost" data-feed>${playIco}${t.feed}</button></div>`;

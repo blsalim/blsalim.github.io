@@ -19,21 +19,21 @@ export const site = {
   },
   tagline: {
     en: 'Design, video and motion — made with a marketer’s eye. A selection of work for the brands I create with.',
-    ar: 'تصميم وفيديو وموشن، بعين مسوّق. هاي مختارات من شغلي مع البراندات اللي بشتغل معها.',
+    ar: 'تصميم وفيديو وموشن، بعين مسوّق. هذه مختارات من أعمالي مع العلامات التجارية التي أعمل معها.',
   },
   about: {
-    en: 'I lead a production and design department and hold a Professional Diploma in Marketing. My days move between design, video and motion — alongside marketing work with Sweets Corner, and design and marketing with Marei Tea. Making things look right is one half of the job; making them work for the brand is the other.',
-    ar: 'بدير قسم إنتاج وتصميم، ومعي دبلوم مهني بالتسويق. شغلي اليومي بين التصميم والفيديو والموشن، وبشتغل بالتسويق مع ركن الحلويات، وبالتصميم والتسويق مع شاي مرعي. إنه الشغل يطلع حلو هاد نص الشغلة، والنص الثاني إنه يخدم البراند فعلاً.',
+    en: 'I lead a production and design department and hold a Professional Diploma in Marketing. My days move between design, video and motion — alongside marketing work with Sweets Corner, and design and marketing with Marai Tea. Making things look right is one half of the job; making them work for the brand is the other.',
+    ar: 'أدير قسم الإنتاج والتصميم، وأحمل دبلوماً مهنياً في التسويق. يتوزع عملي اليومي بين التصميم والفيديو والموشن، إلى جانب التسويق مع ركن الحلويات، والتصميم والتسويق مع شاي مرعي. أن يبدو العمل جميلاً هو نصف المهمة؛ ونصفها الآخر أن يخدم العلامة التجارية فعلاً.',
   },
   // سطور قصيرة تحت النبذة
   facts: [
     { k: { en: 'Role', ar: 'المنصب' }, v: { en: 'Head of Production & Design', ar: 'مدير قسم الإنتاج والتصميم' } },
-    { k: { en: 'Education', ar: 'التعليم' }, v: { en: 'Professional Diploma in Marketing', ar: 'دبلوم مهني بالتسويق' } },
+    { k: { en: 'Education', ar: 'التعليم' }, v: { en: 'Professional Diploma in Marketing', ar: 'دبلوم مهني في التسويق' } },
     { k: { en: 'Based in', ar: 'مقيم في' }, v: { en: 'Amman, Jordan', ar: 'عمّان، الأردن' } },
   ],
   // أسماء البراندات بالشريط المتحرك (نص واحد، أو {en, ar} إذا الاسم بيختلف)
   clients: [
-    { en: 'Sweets Corner', ar: 'ركن الحلويات' }, { en: 'Marei Tea', ar: 'شاي مرعي' },
+    { en: 'Sweets Corner', ar: 'ركن الحلويات' }, { en: 'Marai Tea', ar: 'شاي مرعي' },
     'LONGi', 'GoodWe', 'Magic Tech', 'Teqani', 'BTEC JO', 'GVS',
   ],
   tools: ['Premiere Pro', 'After Effects', 'Photoshop', 'Illustrator', 'CapCut', 'Figma'],
@@ -48,15 +48,15 @@ export const site = {
   // مجالات الخبرة
   expertise: [
     { en: 'Production & Design Leadership', ar: 'قيادة الإنتاج والتصميم',
-      d: { en: 'Running a production and design department — creative direction, workflow and consistent quality in every output.', ar: 'إدارة قسم إنتاج وتصميم: توجيه فني، تنظيم الشغل، وجودة ثابتة بكل شي بيطلع.' } },
+      d: { en: 'Running a production and design department — creative direction, workflow and consistent quality in every output.', ar: 'إدارة قسم الإنتاج والتصميم: توجيه فني، وتنظيم لسير العمل، وجودة ثابتة في كل ما يخرج منه.' } },
     { en: 'Graphic Design', ar: 'تصميم جرافيك',
-      d: { en: 'Campaign key visuals, social content and product launches.', ar: 'تصاميم حملات، محتوى سوشال ميديا، وإطلاق منتجات.' } },
+      d: { en: 'Campaign key visuals, social content and product launches.', ar: 'تصاميم الحملات، ومحتوى التواصل الاجتماعي، وإطلاق المنتجات.' } },
     { en: 'Video Production', ar: 'إنتاج ومونتاج فيديو',
-      d: { en: 'Reels, ads and event films — cut with rhythm, sound and colour.', ar: 'ريلز وإعلانات وأفلام فعاليات، بإيقاع وصوت وألوان مضبوطة.' } },
+      d: { en: 'Reels, ads and event films — cut with rhythm, sound and colour.', ar: 'ريلز وإعلانات وأفلام فعاليات، بإيقاع وصوت وألوان مدروسة.' } },
     { en: 'Motion Graphics', ar: 'موشن جرافيك',
-      d: { en: 'Explainers, app promos, titles and logo animation.', ar: 'فيديوهات توضيحية، برومو تطبيقات، عناوين وتحريك لوغوهات.' } },
+      d: { en: 'Explainers, app promos, titles and logo animation.', ar: 'فيديوهات توضيحية، وإعلانات تطبيقات، وعناوين متحركة، وتحريك الشعارات.' } },
     { en: 'Marketing', ar: 'تسويق',
-      d: { en: 'Professional Diploma in Marketing — campaigns and content built around a clear goal.', ar: 'دبلوم مهني بالتسويق، وحملات ومحتوى مبنيين على هدف واضح.' } },
+      d: { en: 'Professional Diploma in Marketing — campaigns and content built around a clear goal.', ar: 'دبلوم مهني في التسويق، وحملات ومحتوى مبنيّة على هدف واضح.' } },
   ],
 
   // روابط حساباتك للأعمال (اختياري) — أي رابط فاضي ما بيطلع

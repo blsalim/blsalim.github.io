@@ -373,10 +373,28 @@ function playItem(s) {
   const nv = n?._v;
   if (nv && !nv.src && !conn.saveData) { nv.preload = 'metadata'; nv.src = srcOf(n._c); }
 }
-function openFeed() {
-  const top = new Set($$('.hero__reels .card').map((c) => c.dataset.title));
+// featured works first (in the hero's order), then everything else as on the page
+function showOrder() {
   const all = $$('.work .card');
-  const items = [...all.filter((c) => top.has(c.dataset.title)), ...all.filter((c) => !top.has(c.dataset.title))];
+  const top = $$('.hero__reels .card').map((h) => all.find((c) => c.dataset.title === h.dataset.title)).filter(Boolean);
+  return [...top, ...all.filter((c) => !top.includes(c))];
+}
+// show the small cover that is already on screen until the big file arrives
+function placeholder(el, c) {
+  const src = c.querySelector('img')?.currentSrc;
+  if (src) el.style.background = `#000 url("${src}") center / ${el.tagName === 'VIDEO' && innerWidth < 700 && !c.classList.contains('card--land') ? 'cover' : 'contain'} no-repeat content-box`;
+}
+// warm up the first showcase slides when the browser is idle
+const warm = () => {
+  if (conn.saveData || !feed) return;
+  showOrder().slice(0, 3).forEach((c) => {
+    if (c.dataset.kind === 'image') { const i = new Image(); i.sizes = '100vw'; i.srcset = c.dataset.full; }
+    else { const i = new Image(); i.src = c.dataset.poster; }
+  });
+};
+addEventListener('load', () => (window.requestIdleCallback || setTimeout)(warm, { timeout: 2500 }));
+function openFeed() {
+  const items = showOrder();
   if (!feed || !items.length) return;
   flist.replaceChildren(...items.map((c) => {
     const s = document.createElement('section');
@@ -388,12 +406,16 @@ function openFeed() {
     s.querySelector('.feed__title').textContent = c.dataset.title;
     s.querySelector('.feed__sub').textContent = [c.dataset.client, c.dataset.cat].filter(Boolean).join(' · ');
     if (!isV) {
-      s.querySelector('img').srcset = c.dataset.full;
+      const im = s.querySelector('img');
+      if (items.indexOf(c) < 3) im.loading = 'eager';
+      im.srcset = c.dataset.full;
+      placeholder(im, c);
       s.classList.add('feed__item--img');
       return s;
     }
     const v = (s._v = s.querySelector('video'));
     v.poster = c.dataset.poster;
+    placeholder(v, c);
     const bar = s.querySelector('.feed__bar i');
     v.addEventListener('timeupdate', () => { bar.style.transform = `scaleX(${v.currentTime / (v.duration || 1)})`; });
     s.addEventListener('click', () => {

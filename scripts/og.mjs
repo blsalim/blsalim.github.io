@@ -12,7 +12,7 @@ const W = 1200, H = 630, BG = '#0b0b0c', LIME = '#d4ff3f';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // 3 featured covers on the right, slightly fanned
-const picks = works.filter((w) => w.featured && media[w.media]).slice(0, 3);
+const picks = works.filter((w) => w.featured && media[w.media]).sort((a, b) => (+a.featured || 9) - (+b.featured || 9)).slice(0, 3);
 const cw = 200, ch = 356, r = 18;
 const mask = Buffer.from(`<svg width="${cw}" height="${ch}"><rect width="${cw}" height="${ch}" rx="${r}" fill="#fff"/></svg>`);
 const covers = await Promise.all(picks.map(async (w, i) => {
