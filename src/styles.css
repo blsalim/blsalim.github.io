@@ -279,3 +279,8 @@ html:not(.js) .loader, html.seen .loader { display: none; }
   .marquee__track { animation: none; }
   .js .hero__title .line > span { transform: none; }
 }
+
+.outro__pdf { align-self: center; padding: 10px 6px; font-size: 15px; color: var(--mute); border-bottom: 1px solid var(--line); transition: color .3s, border-color .3s; }
+.outro__pdf small { font-size: 12px; opacity: .7; direction: ltr; unicode-bidi: isolate; }
+.outro__pdf:hover { color: var(--fg); border-color: var(--fg); }
+.outro__links { align-items: center; gap: 10px 22px; }

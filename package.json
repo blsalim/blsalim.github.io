@@ -8,7 +8,8 @@
     "preview": "vite preview",
     "media": "node scripts/media.mjs",
     "deploy": "node scripts/deploy.mjs",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "print": "node scripts/print.mjs"
   },
   "keywords": [],
   "author": "",

@@ -13,7 +13,7 @@ const UI = {
     viewWork: 'View work', scroll: 'Scroll', selected: 'Selected Work', all: 'All',
     trusted: 'Brands I work with', areas: 'What I lead', aboutMe: 'About', toolkit: 'Toolkit',
     instagram: 'Instagram', behance: 'Behance', linkedin: 'LinkedIn', youtube: 'YouTube',
-    outroEyebrow: 'That’s a wrap', outro: ['Thanks for', 'watching.'], replay: 'Replay the showcase', top: 'Back to top',
+    outroEyebrow: 'That’s a wrap', outro: ['Thanks for', 'watching.'], replay: 'Replay the showcase', top: 'Back to top', pdf: 'Portfolio PDF', ogDesc: 'Selected work in graphic design, video and motion — for LONGi, GoodWe, Teqani and more.',
     local: 'Amman', rights: 'All rights reserved.', menu: 'Menu', close: 'Close',
     play: 'Play', view: 'View', prev: 'Previous', next: 'Next', langLabel: 'العربية', langCode: 'AR',
     swipe: 'Swipe', swipeUp: 'Swipe up for the next work', feed: 'Showcase', sound: 'Tap for sound', gest: 'Swipe ← → to browse · drag down to close',
@@ -24,7 +24,7 @@ const UI = {
     viewWork: 'تصفّح الأعمال', scroll: 'للأسفل', selected: 'أعمال مختارة', all: 'الكل',
     trusted: 'علامات تجارية أعمل معها', areas: 'مجالات أقودها', aboutMe: 'عنّي', toolkit: 'الأدوات',
     instagram: 'إنستغرام', behance: 'بيهانس', linkedin: 'لينكدإن', youtube: 'يوتيوب',
-    outroEyebrow: 'نهاية العرض', outro: ['شكراً', 'على المشاهدة.'], replay: 'إعادة العرض', top: 'للأعلى',
+    outroEyebrow: 'نهاية العرض', outro: ['شكراً', 'على المشاهدة.'], replay: 'إعادة العرض', top: 'للأعلى', pdf: 'ملف الأعمال PDF', ogDesc: 'أعمال مختارة في التصميم والفيديو والموشن — لـ LONGi وGoodWe وTeqani وغيرها.',
     local: 'عمّان', rights: 'جميع الحقوق محفوظة.', menu: 'القائمة', close: 'إغلاق',
     play: 'تشغيل', view: 'عرض', prev: 'السابق', next: 'التالي', langLabel: 'English', langCode: 'EN',
     swipe: 'اسحب', swipeUp: 'اسحب للأعلى للعمل التالي', feed: 'عرض كامل', sound: 'اضغط لتشغيل الصوت', gest: 'اسحب يميناً ويساراً للتنقل · للأسفل للإغلاق',
@@ -74,14 +74,14 @@ export function renderHead(lang, P) {
   const t = UI[lang];
   const name = site.name[lang];
   const desc = t.metaDesc(name);
-  const og = `${site.url}/og.jpg`;
+  const og = `${site.url}/og-${lang}.jpg`;
   const url = lang === 'ar' ? `${site.url}/ar/` : `${site.url}/`;
   const ld = { '@context': 'https://schema.org', '@type': 'Person', name: site.name.en, alternateName: site.name.ar, url: site.url, jobTitle: site.title.en, knowsAbout: ['Graphic Design', 'Video Production', 'Motion Graphics', 'Marketing'], address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' }, sameAs: Object.values(site.profiles).filter(Boolean) };
   return `<title>${esc(name)} — ${esc(site.title[lang])}</title>
     <meta name="description" content="${esc(desc)}">
     <link rel="canonical" href="${url}">
     <link rel="alternate" hreflang="en" href="${site.url}/"><link rel="alternate" hreflang="ar" href="${site.url}/ar/"><link rel="alternate" hreflang="x-default" href="${site.url}/">
-    <meta property="og:type" content="website"><meta property="og:title" content="${esc(name)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${lang === 'ar' ? 'ar_JO' : 'en_US'}"><meta name="twitter:image" content="${og}">
+    <meta property="og:type" content="website"><meta property="og:site_name" content="${esc(name)}"><meta property="og:title" content="${esc(name)} — ${esc(site.title[lang])}"><meta property="og:description" content="${esc(t.ogDesc)}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${esc(name)} — ${esc(site.title[lang])}"><meta property="og:locale:alternate" content="${lang === 'ar' ? 'en_US' : 'ar_JO'}"><meta name="twitter:title" content="${esc(name)} — ${esc(site.title[lang])}"><meta name="twitter:description" content="${esc(t.ogDesc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${lang === 'ar' ? 'ar_JO' : 'en_US'}"><meta name="twitter:image" content="${og}">
     <link rel="apple-touch-icon" href="${P}apple-touch-icon.png"><link rel="manifest" href="${P}manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="${esc(site.first[lang])}"><meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="${P}fonts/readex-${lang === 'ar' ? 'arabic' : 'latin'}.woff2" as="font" type="font/woff2" crossorigin>
     <script type="application/ld+json">${JSON.stringify(ld)}</script>`;
@@ -89,6 +89,9 @@ export function renderHead(lang, P) {
 
 export function renderBody(lang, P) {
   const t = UI[lang];
+  const pdfFile = `Bilal-Abusalim-Portfolio-${lang.toUpperCase()}.pdf`;
+  const pdfPath = new URL(`../public/${pdfFile}`, import.meta.url);
+  const pdf = fs.existsSync(pdfPath) ? { href: `${P}${pdfFile}`, size: `${(fs.statSync(pdfPath).size / 1048576).toFixed(1)} MB` } : null;
   const other = lang === 'en' ? 'ar' : 'en';
   const otherHref = lang === 'en' ? `${P}ar/` : `${P}`;
   const featured = works.filter((w) => w.featured && mediaDb[w.media]).sort((a, b) => (+a.featured || 9) - (+b.featured || 9)).slice(0, 4);
@@ -126,7 +129,7 @@ export function renderBody(lang, P) {
 </header>
 <div class="menu" id="menu" hidden>
   <nav>${nav.map(([k, h], i) => `<a href="${h}" style="--i:${i}"><small>${pad(i + 1)}</small>${t[k]}</a>`).join('')}</nav>
-  <div class="menu__foot">${links.map(([k, h]) => `<a href="${h}" target="_blank" rel="noopener">${t[k]}</a>`).join('')}<a href="${otherHref}" lang="${other}" data-lang="${other}">${t.langLabel}</a></div>
+  <div class="menu__foot">${pdf ? `<a href="${pdf.href}" download>${t.pdf} ↓</a>` : ''}${links.map(([k, h]) => `<a href="${h}" target="_blank" rel="noopener">${t[k]}</a>`).join('')}<a href="${otherHref}" lang="${other}" data-lang="${other}">${t.langLabel}</a></div>
 </div>
 
 <main id="top">
@@ -179,7 +182,7 @@ export function renderBody(lang, P) {
   <section class="outro" id="outro">
     <p class="eyebrow">${t.outroEyebrow}</p>
     <p class="outro__big"><span class="line"><span>${t.outro[0]}</span></span><span class="line"><span>${t.outro[1]}</span></span></p>
-    <div class="outro__links"><button type="button" class="btn btn--ghost magnetic" data-feed>${playIco}${t.replay}</button>${links.map(([k, h]) => `<a class="btn btn--ghost magnetic" href="${h}" target="_blank" rel="noopener">${t[k]}${arrow}</a>`).join('')}</div>
+    <div class="outro__links"><button type="button" class="btn btn--ghost magnetic" data-feed>${playIco}${t.replay}</button>${pdf ? `<a class="outro__pdf" href="${pdf.href}" download>${t.pdf} <small>${pdf.size}</small> ↓</a>` : ''}${links.map(([k, h]) => `<a class="btn btn--ghost magnetic" href="${h}" target="_blank" rel="noopener">${t[k]}${arrow}</a>`).join('')}</div>
   </section>
 </main>
 
