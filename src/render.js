@@ -78,7 +78,7 @@ export function renderHead(lang, P) {
   const og = `${site.url}/og-${lang}.jpg`;
   const url = lang === 'ar' ? `${site.url}/ar/` : `${site.url}/`;
   const ld = { '@context': 'https://schema.org', '@type': 'Person', name: site.name.en, alternateName: site.name.ar, url: site.url, jobTitle: site.title.en, knowsAbout: ['Graphic Design', 'Video Production', 'Motion Graphics', 'Marketing'], address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' }, sameAs: Object.values(site.profiles).filter(Boolean) };
-  const toAr = lang === 'en' ? `<script>try{if(!localStorage.lang&&/^ar\b/i.test(navigator.language||''))location.replace('ar/'+location.hash)}catch(e){}</script>
+  const toAr = lang === 'en' ? `<script>try{if(!localStorage.lang&&/^ar(-|$)/i.test(navigator.language||''))document.documentElement.classList.add('ar-hint')}catch(e){}</script>
     ` : '';
   return `${toAr}<title>${esc(name)} — ${esc(site.title[lang])}</title>
     <meta name="description" content="${esc(desc)}">
@@ -139,7 +139,7 @@ export function renderBody(lang, P) {
   <section class="hero">
     <div class="hero__meta">
       <span class="pill"><i class="dot dot--still"></i>${esc(site.title[lang])}</span>
-      <span class="hero__loc">${esc(site.location[lang])}</span>
+      <span class="hero__loc">${esc(site.location[lang])}</span>${lang === 'en' ? '<a class="arhint" href="ar/" lang="ar" hreflang="ar" data-lang="ar">الموقع متوفر بالعربية ←</a>' : ''}
     </div>
     <h1 class="hero__title">
       <span class="line"><span>${esc(site.first[lang])}</span></span>

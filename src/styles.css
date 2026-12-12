@@ -338,3 +338,7 @@ body:has(.case) .nav__end .btn { display: inline-flex; }
 .case, .case ~ .foot { transition: opacity .5s var(--ease), transform .7s var(--ease); }
 html.wf .case, html.wf .case ~ .foot { visibility: hidden; opacity: 0; transform: translateY(14px); }
 @media (prefers-reduced-motion: reduce) { html.wf .case, html.wf .case ~ .foot { transform: none; } }
+/* Arabic-language phones on the English page: a quiet hint instead of an automatic switch */
+.arhint { display: none; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid rgba(212, 255, 63, .45); border-radius: 99px; color: var(--accent); font-size: 14px; }
+html.ar-hint .arhint { display: inline-flex; }
+html.ar-hint .hero__loc { display: none; }
