@@ -3,6 +3,11 @@
  * كل نص إله نسختين: en (إنجليزي) و ar (عربي).
  * الموقع للاستعراض بس (معرض أعمال)، ما فيه أي زر تواصل.
  */
+
+// ← اسم الشاي بمكان واحد: غيّره هون بس، وبيتغيّر بالشريط وبالنبذة (التهجئة الإنجليزية لسا مش مؤكدة)
+const TEA = { en: 'Marai Tea', ar: 'شاي مرعي' };
+const SWEETS = { en: 'Sweets Corner', ar: 'ركن الحلويات' };
+
 export const site = {
   url: 'https://blsalim.github.io', // ← لما تشتري دومين حطه هون (مثلاً https://bbilal.com)
   name: { en: 'Bilal Abusalim', ar: 'بلال أبو سليم' },
@@ -18,12 +23,12 @@ export const site = {
     ar: ['تصميم جرافيك', 'إنتاج فيديو', 'موشن جرافيك', 'تسويق'],
   },
   tagline: {
-    en: 'Design, video and motion — made with a marketer’s eye. A selection of work for the brands I create with.',
-    ar: 'تصميم وفيديو وموشن، بعين مسوّق. هذه مختارات من أعمالي مع العلامات التجارية التي أعمل معها.',
+    en: 'Design, video and motion — made with a marketer’s eye. Selected projects for the brands I work with.',
+    ar: 'تصميم وفيديو وموشن، بعين مسوّق. مختارات من أعمالي لعلامات تجارية أتعاون معها.',
   },
   about: {
-    en: 'I lead a production and design department and hold a Professional Diploma in Marketing. My days move between design, video and motion — alongside marketing work with Sweets Corner, and design and marketing with Marai Tea. Making things look right is one half of the job; making them work for the brand is the other.',
-    ar: 'أدير قسم الإنتاج والتصميم، وأحمل دبلوماً مهنياً في التسويق. يتوزع عملي اليومي بين التصميم والفيديو والموشن، إلى جانب التسويق مع ركن الحلويات، والتصميم والتسويق مع شاي مرعي. أن يبدو العمل جميلاً هو نصف المهمة؛ ونصفها الآخر أن يخدم العلامة التجارية فعلاً.',
+    en: `I lead a production and design department and hold a Professional Diploma in Marketing. My days move between design, video and motion — alongside marketing work with ${SWEETS.en}, and design and marketing with ${TEA.en}. Making things look right is one half of the job; making them work for the brand is the other.`,
+    ar: `أدير قسم الإنتاج والتصميم، وأحمل دبلوماً مهنياً في التسويق. يتوزع عملي اليومي بين التصميم والفيديو والموشن، إلى جانب التسويق مع ${SWEETS.ar}، والتصميم والتسويق مع ${TEA.ar}. أن يبدو العمل جميلاً هو نصف المهمة؛ ونصفها الآخر أن يخدم العلامة التجارية فعلاً.`,
   },
   // سطور قصيرة تحت النبذة
   facts: [
@@ -33,7 +38,7 @@ export const site = {
   ],
   // أسماء البراندات بالشريط المتحرك (نص واحد، أو {en, ar} إذا الاسم بيختلف)
   clients: [
-    { en: 'Sweets Corner', ar: 'ركن الحلويات' }, { en: 'Marai Tea', ar: 'شاي مرعي' },
+    SWEETS, TEA,
     'LONGi', 'GoodWe', 'Magic Tech', 'Teqani', 'BTEC JO', 'GVS',
   ],
   tools: ['Premiere Pro', 'After Effects', 'Photoshop', 'Illustrator', 'CapCut', 'Figma'],
@@ -52,7 +57,7 @@ export const site = {
     { en: 'Graphic Design', ar: 'تصميم جرافيك',
       d: { en: 'Campaign key visuals, social content and product launches.', ar: 'تصاميم الحملات، ومحتوى التواصل الاجتماعي، وإطلاق المنتجات.' } },
     { en: 'Video Production', ar: 'إنتاج ومونتاج فيديو',
-      d: { en: 'Reels, ads and event films — cut with rhythm, sound and colour.', ar: 'ريلز وإعلانات وأفلام فعاليات، بإيقاع وصوت وألوان مدروسة.' } },
+      d: { en: 'Reels, ads and event films — cut with rhythm, sound and color.', ar: 'ريلز وإعلانات وأفلام فعاليات، بإيقاع وصوت وألوان مدروسة.' } },
     { en: 'Motion Graphics', ar: 'موشن جرافيك',
       d: { en: 'Explainers, app promos, titles and logo animation.', ar: 'فيديوهات توضيحية، وإعلانات تطبيقات، وعناوين متحركة، وتحريك الشعارات.' } },
     { en: 'Marketing', ar: 'تسويق',
