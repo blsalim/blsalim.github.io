@@ -7,9 +7,9 @@
 [dir='rtl'] .progress { transform-origin: 100% 50%; }
 
 /* press feedback + ripple */
-.card, .btn, .chip, .nav__lang, .nav__burger, .lb__btn, .dock a { -webkit-tap-highlight-color: transparent; }
+.card, .btn, .chip, .nav__lang, .nav__burger, .lb__btn { -webkit-tap-highlight-color: transparent; }
 .btn, .chip, .nav__lang, .lb__btn { position: relative; overflow: hidden; isolation: isolate; }
-.card.is-press, .btn.is-press, .chip.is-press, .nav__lang.is-press, .nav__burger.is-press, .lb__btn.is-press, .dock a.is-press { transform: scale(.955) !important; transition: transform .15s ease !important; }
+.card.is-press, .btn.is-press, .chip.is-press, .nav__lang.is-press, .nav__burger.is-press, .lb__btn.is-press { transform: scale(.955) !important; transition: transform .15s ease !important; }
 .ripple { position: absolute; z-index: 3; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: rgba(242, 240, 235, .38); pointer-events: none; animation: rip .65s var(--ease) forwards; }
 [dir='rtl'] .ripple { margin: -7px -7px 0 0; }
 .btn--accent .ripple, .chip.is-on .ripple, .btn:hover .ripple { background: rgba(11, 11, 12, .22); }
@@ -29,15 +29,14 @@
 @keyframes hint { 0%, 100% { opacity: 0; } 15%, 75% { opacity: 1; } }
 @media (hover: hover) and (pointer: fine) { .lb__hint { display: none; } }
 
-/* mobile dock (thumb-reach contact) */
-.dock { position: fixed; z-index: 40; inset-inline: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: none; gap: 8px; padding: 7px; border-radius: 99px;
+/* mobile dock (thumb-reach reels) */
+.dock { position: fixed; z-index: 40; inset-inline: 0; margin-inline: auto; width: fit-content; bottom: calc(12px + env(safe-area-inset-bottom)); display: none; gap: 8px; padding: 7px; border-radius: 99px;
   background: rgba(22, 22, 24, .74); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); border: 1px solid var(--line);
   transform: translateY(170%); transition: transform .6s var(--ease); box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .7); }
 .dock.is-on { transform: none; }
 .menu-open .dock, .lb-open .dock { transform: translateY(170%) !important; }
-.dock .btn { flex: 1; justify-content: center; padding: 13px 16px; font-size: 15px; }
-.dock .dock__alt { flex: 0 0 auto; width: 50px; padding: 0; }
-.dock .dock__alt .ico { width: 20px; height: 20px; }
+.dock .btn { justify-content: center; padding: 12px 20px; font-size: 15px; border-color: transparent; }
+.dock .ico--play { color: var(--accent); }
 @media (max-width: 860px) { .dock { display: flex; } .foot { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } }
 
 /* swipe hint on carousels */
@@ -86,11 +85,11 @@
 .feed.is-sound .feed__sound { display: none; }
 @keyframes pulseBtn { 50% { transform: scale(1.06); } }
 
-/* contact promise + case text */
-.contact__note { display: inline-flex; align-items: center; gap: 10px; color: var(--mute); font-size: 15px; }
+/* case text */
 .lb__desc { color: var(--mute); font-size: 13px; margin-top: 2px; max-width: 70ch; }
 .lb__desc:empty { display: none; }
-.hero__cta .btn[data-feed] .ico { color: var(--accent); }
+.hero__cta .btn[data-feed] .ico, .nav__reels .ico { color: var(--accent); }
+.nav__reels .ico { width: 14px; height: 14px; }
 .lb__stage { position: relative; }
 
 /* ── Scroll-driven motion (compositor-only; off for reduced motion) ── */
@@ -123,6 +122,6 @@
   }
 }
 
-[dir='rtl'] .ico--play, [dir='rtl'] .btn:hover .ico--play { transform: none; }
+[dir='rtl'] .ico.ico--play, [dir='rtl'] .btn:hover .ico.ico--play { transform: none; }
 
 @media (min-width: 700px) { .feed__meta { inset-inline: 0; margin-inline: auto; width: min(100vw, calc(100svh * 9 / 16)); padding-inline: 22px; } }

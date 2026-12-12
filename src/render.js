@@ -9,28 +9,26 @@ const mediaDb = JSON.parse(fs.readFileSync(new URL('./content/media.json', impor
 
 const UI = {
   en: {
-    work: 'Work', services: 'Services', about: 'About', contact: 'Contact', talk: "Let's talk",
-    available: 'Available for new projects', busy: 'Currently booked',
+    work: 'Work', expertise: 'Expertise', about: 'About',
     viewWork: 'View work', scroll: 'Scroll', selected: 'Selected Work', all: 'All',
-    trusted: 'Brands I’ve worked with', whatIDo: 'What I do', aboutMe: 'About me', toolkit: 'Toolkit',
-    project: 'Have a project in mind?', lets: ["Let's work", 'together'], email: 'Email', whatsapp: 'WhatsApp',
+    trusted: 'Brands I’ve created for', areas: 'Areas of expertise', aboutMe: 'About', toolkit: 'Toolkit',
     instagram: 'Instagram', behance: 'Behance', linkedin: 'LinkedIn', youtube: 'YouTube',
-    local: 'Local time', top: 'Back to top', rights: 'All rights reserved.', menu: 'Menu', close: 'Close',
+    outroEyebrow: 'That’s a wrap', outro: ['Thanks for', 'watching.'], replay: 'Watch the reels', top: 'Back to top',
+    local: 'Amman', rights: 'All rights reserved.', menu: 'Menu', close: 'Close',
     play: 'Play', view: 'View', prev: 'Previous', next: 'Next', langLabel: 'العربية', langCode: 'AR',
-    swipe: 'Swipe', feed: 'Watch reels', sound: 'Tap for sound', muted: 'Muted', gest: 'Swipe ← → to browse · drag down to close', reply: 'Usually replies within 24 hours', hello: 'Hi Bilal, I would like a quote for a project.',
-    metaDesc: (n) => `${n} — graphic designer, video editor and motion designer. Selected work in design, editing and motion graphics.`,
+    swipe: 'Swipe', feed: 'Watch reels', sound: 'Tap for sound', gest: 'Swipe ← → to browse · drag down to close',
+    metaDesc: (n) => `${n} — Head of Production & Design. Selected work in graphic design, video production and motion graphics.`,
   },
   ar: {
-    work: 'الأعمال', services: 'الخدمات', about: 'عنّي', contact: 'تواصل', talk: 'خلّينا نحكي',
-    available: 'متاح لمشاريع جديدة', busy: 'محجوز حالياً',
+    work: 'الأعمال', expertise: 'الخبرات', about: 'عنّي',
     viewWork: 'شوف الأعمال', scroll: 'انزل', selected: 'أعمال مختارة', all: 'الكل',
-    trusted: 'براندات اشتغلت معها', whatIDo: 'شو بقدّم', aboutMe: 'عنّي', toolkit: 'الأدوات',
-    project: 'عندك مشروع ببالك؟', lets: ['يلا نشتغل', 'سوا'], email: 'إيميل', whatsapp: 'واتساب',
+    trusted: 'براندات اشتغلت معها', areas: 'مجالات الخبرة', aboutMe: 'عنّي', toolkit: 'الأدوات',
     instagram: 'إنستغرام', behance: 'بيهانس', linkedin: 'لينكدإن', youtube: 'يوتيوب',
-    local: 'الوقت المحلي', top: 'لفوق', rights: 'جميع الحقوق محفوظة.', menu: 'القائمة', close: 'إغلاق',
+    outroEyebrow: 'وصلنا للآخر', outro: ['شكراً', 'على المشاهدة.'], replay: 'شوف الريلز', top: 'لفوق',
+    local: 'عمّان', rights: 'جميع الحقوق محفوظة.', menu: 'القائمة', close: 'إغلاق',
     play: 'تشغيل', view: 'عرض', prev: 'السابق', next: 'التالي', langLabel: 'English', langCode: 'EN',
-    swipe: 'اسحب', feed: 'شوف الريلز', sound: 'اكبس للصوت', muted: 'بدون صوت', gest: 'اسحب يمين ويسار للتنقل · لتحت للإغلاق', reply: 'عادةً بردّ خلال 24 ساعة', hello: 'مرحبا بلال، بدي عرض سعر لمشروع.',
-    metaDesc: (n) => `${n} — مصمم جرافيك ومونتير وموشن ديزاينر. أعمال مختارة بالتصميم والمونتاج والموشن جرافيك.`,
+    swipe: 'اسحب', feed: 'شوف الريلز', sound: 'اكبس للصوت', gest: 'اسحب يمين ويسار للتنقل · لتحت للإغلاق',
+    metaDesc: (n) => `${n} — مدير قسم الإنتاج والتصميم. أعمال مختارة بالتصميم الجرافيكي وإنتاج الفيديو والموشن جرافيك.`,
   },
 };
 
@@ -66,8 +64,8 @@ function card(w, i, lang, P, { sizes, group, eager = false, cls = '' }) {
   return `<button type="button" ${common} data-kind="image" data-full="${(big.length ? big : m.widths).map((x) => `${base}/${x}.webp ${x}w`).join(', ')}" data-cursor="${t.view}" aria-label="${t.view}: ${esc(title)}"><span class="card__media">${pic}</span>${meta}</button>`;
 }
 
-function marquee(items) {
-  const row = items.map((c) => `<span>${esc(c)}</span><i aria-hidden="true">✦</i>`).join('');
+function marquee(items, lang) {
+  const row = items.map((c) => `<span>${esc(typeof c === 'string' ? c : c[lang] || c.en)}</span><i aria-hidden="true">✦</i>`).join('');
   return `<div class="marquee" aria-hidden="true"><div class="marquee__track">${row}${row}</div></div>`;
 }
 
@@ -78,8 +76,8 @@ export function renderHead(lang, P) {
   const first = works.find((w) => mediaDb[w.media]?.kind === 'image');
   const og = first ? `${site.url}/media/${first.media}/${mediaDb[first.media].widths.find((x) => x >= 960)}.webp` : '';
   const url = lang === 'ar' ? `${site.url}/ar/` : `${site.url}/`;
-  const ld = { '@context': 'https://schema.org', '@type': 'Person', name: site.name.en, alternateName: site.name.ar, url: site.url, jobTitle: site.roles.en.join(', '), address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' }, sameAs: ['instagram', 'behance', 'linkedin', 'youtube'].map((k) => site.contact[k]).filter(Boolean) };
-  return `<title>${esc(name)} — ${esc(site.roles[lang].join(' · '))}</title>
+  const ld = { '@context': 'https://schema.org', '@type': 'Person', name: site.name.en, alternateName: site.name.ar, url: site.url, jobTitle: site.title.en, knowsAbout: ['Graphic Design', 'Video Production', 'Motion Graphics', 'Marketing'], address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' }, sameAs: Object.values(site.profiles).filter(Boolean) };
+  return `<title>${esc(name)} — ${esc(site.title[lang])}</title>
     <meta name="description" content="${esc(desc)}">
     <link rel="canonical" href="${url}">
     <link rel="alternate" hreflang="en" href="${site.url}/"><link rel="alternate" hreflang="ar" href="${site.url}/ar/"><link rel="alternate" hreflang="x-default" href="${site.url}/">
@@ -93,13 +91,8 @@ export function renderBody(lang, P) {
   const other = lang === 'en' ? 'ar' : 'en';
   const otherHref = lang === 'en' ? `${P}ar/` : `${P}`;
   const featured = works.filter((w) => w.featured && mediaDb[w.media]).slice(0, 4);
-  const c = site.contact;
-  const links = [
-    c.email && ['email', `mailto:${c.email}`, c.email],
-    c.whatsapp && ['whatsapp', `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(t.hello)}`, '+' + c.whatsapp],
-    ...['instagram', 'behance', 'linkedin', 'youtube'].map((k) => c[k] && [k, c[k], '']),
-  ].filter(Boolean);
-  const nav = [['work', '#work'], ['services', '#services'], ['about', '#about'], ['contact', '#contact']];
+  const links = Object.entries(site.profiles).filter(([, h]) => h);
+  const nav = [['work', '#work'], ['expertise', '#expertise'], ['about', '#about']];
 
   const cats = site.categories.map((cat, ci) => {
     const list = works.filter((w) => w.category === cat.id && mediaDb[w.media]);
@@ -126,7 +119,7 @@ export function renderBody(lang, P) {
   <nav class="nav__links" aria-label="Main">${nav.map(([k, h]) => `<a href="${h}">${t[k]}</a>`).join('')}</nav>
   <div class="nav__end">
     <a class="nav__lang" href="${otherHref}" hreflang="${other}" lang="${other}" data-lang="${other}" aria-label="${t.langLabel}">${t.langCode}</a>
-    <a class="btn btn--sm magnetic" href="#contact">${t.talk}</a>
+    <button type="button" class="btn btn--sm magnetic nav__reels" data-feed>${playIco}${t.feed}</button>
     <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="${t.menu}"><span></span><span></span></button>
   </div>
 </header>
@@ -138,10 +131,10 @@ export function renderBody(lang, P) {
 <main id="top">
   <section class="hero">
     <div class="hero__meta">
-      <span class="pill"><i class="dot${site.available ? '' : ' dot--off'}"></i>${site.available ? t.available : t.busy}</span>
+      <span class="pill"><i class="dot dot--still"></i>${esc(site.title[lang])}</span>
       <span class="hero__loc">${esc(site.location[lang])} · <time class="clock" data-tz="${site.timezone}">--:--</time></span>
     </div>
-    <h1 class="hero__title"><span class="sr">${esc(site.name[lang])} — ${esc(site.roles[lang].join(', '))}</span>
+    <h1 class="hero__title"><span class="sr">${esc(site.name[lang])} — ${esc(site.title[lang])}</span>
       <span class="line" aria-hidden="true"><span>${esc(site.first[lang])}</span></span>
       <span class="line line--2" aria-hidden="true"><span>${esc(site.last[lang])}</span></span>
     </h1>
@@ -156,7 +149,7 @@ export function renderBody(lang, P) {
 
   <section class="clients" aria-label="${t.trusted}">
     <p class="eyebrow">${t.trusted}</p>
-    ${marquee(site.clients)}
+    ${marquee(site.clients, lang)}
   </section>
 
   <section class="work" id="work">
@@ -170,28 +163,28 @@ export function renderBody(lang, P) {
     ${cats}
   </section>
 
-  <section class="services" id="services">
-    <header class="sec-head"><h2 class="sec-title reveal">${t.whatIDo}</h2></header>
-    <ol class="svc">${site.services.map((s, i) => `<li class="svc__row reveal"><span class="svc__num">${pad(i + 1)}</span><h3>${esc(s[lang])}</h3><p>${esc(s.d[lang])}</p><span class="svc__arrow">${arrow}</span></li>`).join('')}</ol>
+  <section class="services" id="expertise">
+    <header class="sec-head"><h2 class="sec-title reveal">${t.areas}</h2></header>
+    <ol class="svc">${site.expertise.map((s, i) => `<li class="svc__row reveal"><span class="svc__num">${pad(i + 1)}</span><h3>${esc(s[lang])}</h3><p>${esc(s.d[lang])}</p></li>`).join('')}</ol>
   </section>
 
   <section class="about" id="about">
     <p class="eyebrow">${t.aboutMe}</p>
     <p class="about__text">${words(site.about[lang])}</p>
+    <dl class="about__facts">${site.facts.map((f) => `<div><dt>${esc(f.k[lang])}</dt><dd>${esc(f.v[lang])}</dd></div>`).join('')}</dl>
     <div class="about__tools"><p class="eyebrow">${t.toolkit}</p><ul>${site.tools.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
   </section>
 
-  <section class="contact" id="contact">
-    <p class="eyebrow">${t.project}</p>
-    <a class="contact__big magnetic" href="${links[0]?.[1] || '#'}" data-cursor="${t.talk}"><span class="line"><span>${t.lets[0]}</span></span><span class="line"><span>${t.lets[1]} ${arrow}</span></span></a>
-    <p class="contact__note"><i class="dot"></i>${t.reply}</p>
-    <div class="contact__links">${links.map(([k, h, label]) => `<a class="btn btn--ghost magnetic" href="${h}" ${k === 'email' ? '' : 'target="_blank" rel="noopener"'}>${t[k]}${label ? `<small>${esc(label)}</small>` : ''}${arrow}</a>`).join('')}</div>
+  <section class="outro" id="outro">
+    <p class="eyebrow">${t.outroEyebrow}</p>
+    <p class="outro__big"><span class="line"><span>${t.outro[0]}</span></span><span class="line"><span>${t.outro[1]}</span></span></p>
+    <div class="outro__links"><button type="button" class="btn btn--ghost magnetic" data-feed>${playIco}${t.replay}</button>${links.map(([k, h]) => `<a class="btn btn--ghost magnetic" href="${h}" target="_blank" rel="noopener">${t[k]}${arrow}</a>`).join('')}</div>
   </section>
 </main>
 
 <footer class="foot">
   <span>© <span class="year">${new Date().getFullYear()}</span> ${esc(site.name[lang])}. ${t.rights}</span>
-  <span>${t.local}: <time class="clock" data-tz="${site.timezone}">--:--</time></span>
+  <span>${t.local} · <time class="clock" data-tz="${site.timezone}">--:--</time></span>
   <a href="#top">${t.top} ↑</a>
 </footer>
 
@@ -206,8 +199,5 @@ export function renderBody(lang, P) {
   <button type="button" class="feed__close lb__btn" aria-label="${t.close}">✕</button>
   <button type="button" class="feed__sound" aria-pressed="false"><span class="on">${t.sound}</span></button>
 </dialog>
-<nav class="dock" aria-label="${t.contact}">
-  <a class="btn btn--accent" href="#contact">${t.talk}${arrow}</a>
-  <button type="button" class="btn btn--ghost dock__alt" data-feed aria-label="${t.feed}">${playIco}</button>
-</nav>`;
+<div class="dock"><button type="button" class="btn btn--ghost" data-feed>${playIco}${t.feed}</button></div>`;
 }

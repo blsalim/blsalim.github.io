@@ -161,7 +161,7 @@ if (fine && !reduced) {
   $$('.magnetic').forEach((el) => {
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
-      const k = el.classList.contains('contact__big') ? 0.06 : 0.25;
+      const k = 0.25;
       el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * k}px, ${(e.clientY - r.top - r.height / 2) * k * 1.3}px)`;
     });
     el.addEventListener('pointerleave', () => { el.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)'; el.style.transform = ''; setTimeout(() => (el.style.transition = ''), 600); });
@@ -302,7 +302,7 @@ stage.addEventListener('dblclick', (e) => { // mouse double-click zoom
 });
 
 /* touch feel: press-scale, ripple, light haptics */
-const pressables = '.card, .btn, .chip, .nav__lang, .nav__burger, .lb__btn, .dock a';
+const pressables = '.card, .btn, .chip, .nav__lang, .nav__burger, .lb__btn';
 document.addEventListener('pointerdown', (e) => {
   const el = e.target.closest(pressables);
   if (!el || e.button > 0) return;
@@ -325,7 +325,7 @@ document.addEventListener('click', (e) => {
   if (!el.classList.contains('card')) buzz(5);
 });
 
-/* mobile dock: quick contact once past the hero, hidden at the contact section */
+/* mobile dock: quick reels button once past the hero, hidden at the outro */
 const dock = $('.dock');
 if (dock) {
   const seen = new Map();
@@ -333,7 +333,7 @@ if (dock) {
     es.forEach((e) => seen.set(e.target, e.isIntersecting));
     dock.classList.toggle('is-on', ![...seen.values()].some(Boolean));
   });
-  [$('.hero'), $('.contact')].forEach((x) => x && dio.observe(x));
+  [$('.hero'), $('.outro')].forEach((x) => x && dio.observe(x));
 }
 
 /* hero reels on touch: start centred on the 2nd card */
