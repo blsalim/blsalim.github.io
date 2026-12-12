@@ -334,3 +334,7 @@ body:has(.case) .nav { background: rgba(11, 11, 12, .9); -webkit-backdrop-filter
 body:has(.case) .nav__end .btn { display: inline-flex; }
 @media (max-width: 420px) { body:has(.case) .nav__name { display: none; } }
 .case__gallery:has(> :only-child) { grid-template-columns: 1fr; max-width: 720px; margin-inline: auto; }
+/* case pages: gentle entrance once the font is ready (inline script in the case page templates) */
+.case, .case ~ .foot { transition: opacity .5s var(--ease), transform .7s var(--ease); }
+html.wf .case, html.wf .case ~ .foot { visibility: hidden; opacity: 0; transform: translateY(14px); }
+@media (prefers-reduced-motion: reduce) { html.wf .case, html.wf .case ~ .foot { transform: none; } }
