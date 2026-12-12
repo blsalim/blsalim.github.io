@@ -104,9 +104,9 @@
     @keyframes heroOut { to { transform: translateY(-10vh) scale(.94); opacity: .15; } }
     /* section titles glide in */
     .sec-title { animation: glide linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-    @keyframes glide { from { transform: translateX(-6%); opacity: .2; } }
+    @keyframes glide { from { transform: translateX(-6%); } }
     [dir='rtl'] .sec-title { animation-name: glideR; }
-    @keyframes glideR { from { transform: translateX(6%); opacity: .2; } }
+    @keyframes glideR { from { transform: translateX(6%); } }
     /* parallax inside every card */
     .grid .card__media img, .grid .card__media video { scale: 1.1; animation: par linear both; animation-timeline: view(); }
     @keyframes par { from { translate: 0 -4%; } to { translate: 0 4%; } }

@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { site } from './content/site.js';
 import { works } from './content/works.js';
+import { cases } from './content/cases.js';
 
 // PREVIEW=1 builds a light copy (WebP only, 720p video) for online previews
 const PREVIEW = !!process.env.PREVIEW;
@@ -13,7 +14,7 @@ const UI = {
     viewWork: 'View work', scroll: 'Scroll', selected: 'Selected Work', all: 'All',
     trusted: 'Brands I work with', areas: 'What I lead', aboutMe: 'About', toolkit: 'Toolkit',
     instagram: 'Instagram', behance: 'Behance', linkedin: 'LinkedIn', youtube: 'YouTube',
-    outroEyebrow: 'That’s a wrap', outro: ['Thanks for', 'watching.'], replay: 'Replay the showcase', top: 'Back to top', pdf: 'Portfolio PDF', ogDesc: 'Selected work in graphic design, video and motion — for LONGi, GoodWe, Teqani and more.',
+    outroEyebrow: 'That’s a wrap', outro: ['Thanks for', 'watching.'], replay: 'Replay the showcase', top: 'Back to top', pdf: 'Portfolio PDF', cases: 'Case studies', caseStudy: 'Case study', readCase: 'Read the case', challenge: 'The challenge', solution: 'The solution', result: 'The result', client: 'Client', year: 'Year', role: 'My role', deliverables: 'Deliverables', results: 'Results', allWork: 'All work', nextCase: 'Next case', ogDesc: 'Selected work in graphic design, video and motion — for LONGi, GoodWe, Teqani and more.',
     local: 'Amman', rights: 'All rights reserved.', menu: 'Menu', close: 'Close',
     play: 'Play', view: 'View', prev: 'Previous', next: 'Next', langLabel: 'العربية', langCode: 'AR',
     swipe: 'Swipe', swipeUp: 'Swipe up for the next work', feed: 'Showcase', sound: 'Tap for sound', gest: 'Swipe ← → to browse · drag down to close',
@@ -24,7 +25,7 @@ const UI = {
     viewWork: 'تصفّح الأعمال', scroll: 'للأسفل', selected: 'أعمال مختارة', all: 'الكل',
     trusted: 'علامات تجارية أعمل معها', areas: 'مجالات أقودها', aboutMe: 'عنّي', toolkit: 'الأدوات',
     instagram: 'إنستغرام', behance: 'بيهانس', linkedin: 'لينكدإن', youtube: 'يوتيوب',
-    outroEyebrow: 'نهاية العرض', outro: ['شكراً', 'على المشاهدة.'], replay: 'إعادة العرض', top: 'للأعلى', pdf: 'ملف الأعمال PDF', ogDesc: 'أعمال مختارة في التصميم والفيديو والموشن — لـ LONGi وGoodWe وTeqani وغيرها.',
+    outroEyebrow: 'نهاية العرض', outro: ['شكراً', 'على المشاهدة.'], replay: 'إعادة العرض', top: 'للأعلى', pdf: 'ملف الأعمال PDF', cases: 'دراسات حالة', caseStudy: 'دراسة حالة', readCase: 'اقرأ الدراسة', challenge: 'التحدي', solution: 'الحل', result: 'النتيجة', client: 'العميل', year: 'السنة', role: 'دوري', deliverables: 'المخرجات', results: 'النتائج', allWork: 'كل الأعمال', nextCase: 'الدراسة التالية', ogDesc: 'أعمال مختارة في التصميم والفيديو والموشن — لـ LONGi وGoodWe وTeqani وغيرها.',
     local: 'عمّان', rights: 'جميع الحقوق محفوظة.', menu: 'القائمة', close: 'إغلاق',
     play: 'تشغيل', view: 'عرض', prev: 'السابق', next: 'التالي', langLabel: 'English', langCode: 'EN',
     swipe: 'اسحب', swipeUp: 'اسحب للأعلى للعمل التالي', feed: 'عرض كامل', sound: 'اضغط لتشغيل الصوت', gest: 'اسحب يميناً ويساراً للتنقل · للأسفل للإغلاق',
@@ -167,6 +168,7 @@ export function renderBody(lang, P) {
       </div>
     </header>
     ${cats}
+    ${caseLinks(lang, P)}
   </section>
 
   <section class="services" id="expertise">
@@ -208,4 +210,88 @@ export function renderBody(lang, P) {
   <span class="feed__count" aria-live="polite"></span>
 </dialog>
 <div class="dock"><button type="button" class="btn btn--ghost" data-feed>${playIco}${t.feed}</button></div>`;
+}
+
+/* ---------- case studies ---------- */
+const workBy = (id) => works.find((w) => w.media === id);
+const caseHref = (lang, P, slug) => `${P}${lang === 'ar' ? 'ar/' : ''}work/${slug}/`;
+
+function caseLinks(lang, P) {
+  const t = UI[lang];
+  const list = cases.filter((c) => mediaDb[c.works[0]]);
+  if (!list.length) return '';
+  return `<div class="cases" id="cases"><p class="eyebrow">${t.cases}</p><div class="cases__grid">${list.map((c) => {
+    const m = mediaDb[c.works[0]];
+    const base = `${P}media/${c.works[0]}`;
+    const pic = m.kind === 'video' ? picture(m, base, m.poster, { sizes: '120px', alt: null }) : picture(m, base, m.widths, { sizes: '120px', alt: null, prefix: '' });
+    return `<a class="case-link" href="work/${c.slug}/"><span class="case-link__pic">${pic}</span><span class="case-link__txt"><small>${t.caseStudy} · ${esc(c.client)}</small><b>${esc(c.title[lang])}</b><span>${esc(c.lede[lang])}</span><em>${t.readCase} ${lang === 'ar' ? '←' : '→'}</em></span></a>`;
+  }).join('')}</div></div>`;
+}
+
+function caseMedia(id, lang, P, big) {
+  const m = mediaDb[id];
+  const w = workBy(id);
+  if (!m || !w) return '';
+  const base = `${P}media/${id}`;
+  const title = w.title[lang] || w.title.en;
+  const style = `style="--c:${m.color}"`;
+  const media = m.kind === 'video'
+    ? `<video controls playsinline preload="none" width="${m.w}" height="${m.h}" poster="${base}/poster-${m.poster.at(-1)}.webp" src="${base}/720.mp4" aria-label="${esc(title)}"></video>`
+    : picture(m, base, m.widths, { sizes: big ? '(max-width: 860px) 100vw, 720px' : '(max-width: 860px) 50vw, 33vw', alt: title, eager: big, prefix: '' });
+  return `<figure class="case__fig${m.kind === 'video' ? ' is-video' : ''}" ${style}>${media}<figcaption>${esc(title)}${m.kind === 'video' ? ` · ${fmtDur(m.duration)}` : ''}</figcaption></figure>`;
+}
+
+export function renderCaseHead(lang, P, slug) {
+  const c = cases.find((x) => x.slug === slug);
+  const t = UI[lang];
+  const name = site.name[lang];
+  const url = `${site.url}/${lang === 'ar' ? 'ar/' : ''}work/${slug}/`;
+  const og = `${site.url}/og-${lang}.jpg`;
+  const title = `${c.title[lang]} — ${t.caseStudy} · ${name}`;
+  return `<title>${esc(title)}</title>
+    <meta name="description" content="${esc(c.lede[lang])}">
+    <link rel="canonical" href="${url}">
+    <link rel="alternate" hreflang="en" href="${site.url}/work/${slug}/"><link rel="alternate" hreflang="ar" href="${site.url}/ar/work/${slug}/">
+    <meta property="og:type" content="article"><meta property="og:site_name" content="${esc(name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(c.lede[lang])}"><meta property="og:url" content="${url}"><meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="${lang === 'ar' ? 'ar_JO' : 'en_US'}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${og}">
+    <link rel="apple-touch-icon" href="${P}apple-touch-icon.png"><link rel="manifest" href="${P}manifest.webmanifest">
+    <link rel="preload" href="${P}fonts/readex-${lang === 'ar' ? 'arabic' : 'latin'}.woff2" as="font" type="font/woff2" crossorigin>`;
+}
+
+export function renderCaseBody(lang, P, slug) {
+  const i = cases.findIndex((x) => x.slug === slug);
+  const c = cases[i];
+  const next = cases[(i + 1) % cases.length];
+  const t = UI[lang];
+  const other = lang === 'en' ? 'ar' : 'en';
+  const home = `${P}${lang === 'ar' ? 'ar/' : ''}`;
+  const arr = lang === 'ar' ? '←' : '→';
+  const facts = [[t.client, c.client], [t.year, c.year], [t.role, c.role[lang]], [t.deliverables, c.deliverables[lang]]];
+  const nums = c.results.filter((r) => r.v);
+  const part = (n, h, p) => `<section class="case__part"><h2><span>${pad(n)}</span>${h}</h2><p>${esc(p)}</p></section>`;
+  return `
+<header class="nav is-solid">
+  <a class="nav__logo" href="${home}" aria-label="${esc(site.name[lang])}"><span class="nav__mark">${esc(site.first[lang][0])}</span><span class="nav__name">${esc(site.name[lang])}</span></a>
+  <div class="nav__end">
+    <a class="nav__lang" href="${caseHref(other, P, slug)}" hreflang="${other}" lang="${other}" onclick="try{localStorage.lang='${other}'}catch(e){}" aria-label="${t.langLabel}">${t.langCode}</a>
+    <a class="btn btn--sm btn--ghost" href="${home}#work">${lang === 'ar' ? '→' : '←'} ${t.allWork}</a>
+  </div>
+</header>
+<main class="case">
+  <p class="eyebrow">${t.caseStudy} · ${esc(c.client)}</p>
+  <h1 class="case__title">${esc(c.title[lang])}</h1>
+  <p class="case__lede">${esc(c.lede[lang])}</p>
+  <dl class="case__facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  <div class="case__hero">${caseMedia(c.works[0], lang, P, true)}</div>
+  ${part(1, t.challenge, c.challenge[lang])}
+  ${part(2, t.solution, c.solution[lang])}
+  ${c.works.length > 1 ? `<div class="case__gallery">${c.works.slice(1).map((id) => caseMedia(id, lang, P, false)).join('')}</div>` : ''}
+  ${part(3, t.result, c.result[lang])}
+  ${nums.length ? `<dl class="case__nums">${nums.map((r) => `<div><dt>${esc(r.k[lang])}</dt><dd>${esc(r.v)}</dd></div>`).join('')}</dl>` : ''}
+  ${next && next !== c ? `<a class="case__next" href="${caseHref(lang, P, next.slug)}"><small>${t.nextCase}</small><b>${esc(next.title[lang])} ${arr}</b></a>` : ''}
+</main>
+<footer class="foot">
+  <span>© ${new Date().getFullYear()} ${esc(site.name[lang])}. ${t.rights}</span>
+  <span>${esc(site.location[lang])}</span>
+  <a href="${home}#work">${t.allWork}</a>
+</footer>`;
 }

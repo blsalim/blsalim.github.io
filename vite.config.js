@@ -17,20 +17,21 @@ function prerender() {
     async generateBundle() {
       // robots.txt + sitemap.xml always follow site.url
       const { site } = await import(pathToFileURL(resolve('src/content/site.js')).href + '?t=' + Date.now());
+      const { cases } = await import(pathToFileURL(resolve('src/content/cases.js')).href + '?t=' + Date.now());
       const u = site.url.replace(/\/$/, '');
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *
 Allow: /
 Sitemap: ${u}/sitemap.xml
 ` });
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${u}/</loc></url><url><loc>${u}/ar/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${u}/</loc></url><url><loc>${u}/ar/</loc></url>${cases.map((c) => `<url><loc>${u}/work/${c.slug}/</loc></url><url><loc>${u}/ar/work/${c.slug}/</loc></url>`).join('')}</urlset>
 ` });
     },
     writeBundle(opts, bundle) {
       const css = Object.values(bundle).filter((f) => f.fileName.endsWith('.css'));
       for (const f of Object.values(bundle)) {
         if (!f.fileName.endsWith('.html')) continue;
-        const P = f.fileName.includes('/') ? '../' : '';
+        const P = '../'.repeat(f.fileName.split('/').length - 1);
         let html = fs.readFileSync(resolve(opts.dir, f.fileName), 'utf8');
         for (const c of css) {
           const tag = new RegExp(`<link rel="stylesheet"[^>]*${c.fileName.split('/').pop().replace(/[.]/g, '[.]')}[^>]*>`);
@@ -42,8 +43,11 @@ Sitemap: ${u}/sitemap.xml
     },
     async transformIndexHtml(html, ctx) {
       const lang = /[\\/]ar[\\/]/.test(ctx.filename) || ctx.path?.startsWith('/ar/') ? 'ar' : 'en';
-      const P = lang === 'ar' ? '../' : '';
+      const file = (ctx.filename || '').replace(/\\/g, '/');
+      const slug = (file.match(/\/work\/([a-z0-9-]+)\/index\.html$/) || ctx.path?.match(/\/work\/([a-z0-9-]+)\//) || [])[1];
+      const P = '../'.repeat((lang === 'ar' ? 1 : 0) + (slug ? 2 : 0));
       const r = await load();
+      if (slug) return html.replace('<!--head-->', r.renderCaseHead(lang, P, slug)).replace('<!--body-->', r.renderCaseBody(lang, P, slug));
       return html.replace('<!--head-->', r.renderHead(lang, P)).replace('<!--body-->', r.renderBody(lang, P));
     },
   };
@@ -56,6 +60,6 @@ export default defineConfig({
     target: 'es2020',
     cssMinify: true,
     assetsInlineLimit: 0,
-    rollupOptions: { input: { main: resolve('index.html'), ar: resolve('ar/index.html') } },
+    rollupOptions: { input: { main: resolve('index.html'), ar: resolve('ar/index.html'), ...Object.fromEntries(['longi', 'teqani'].flatMap((s) => [[`case-${s}`, resolve(`work/${s}/index.html`)], [`ar-case-${s}`, resolve(`ar/work/${s}/index.html`)]])) } },
   },
 });
