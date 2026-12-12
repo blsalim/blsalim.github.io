@@ -53,3 +53,11 @@ npm run deploy
 3. من GitHub افتح الريبو ← Settings ← Pages، وفعّل **Enforce HTTPS**.
 
 إذا بدك تستضيفه على Hostinger أو أي استضافة ثانية: شوف `DEPLOY-HOSTINGER.md`، وارفع محتوى `dist/` بس.
+
+## ملف PDF وصورة المعاينة
+
+بعد ما تغيّر الأعمال أو النصوص، شغّل `npm run print` (بدها Chrome أو Edge على الجهاز). الأمر بيعمل من جديد:
+- ملف الأعمال بالعربي والإنجليزي (`public/Bilal-Abusalim-Portfolio-AR.pdf` و`-EN.pdf`)، 10 صفحات وحجمه تقريباً 2 ميغا.
+- صورة المعاينة اللي بتطلع لما تبعت الرابط على واتساب (`public/og-ar.jpg` و`og-en.jpg`).
+
+بعدها شغّل `npm run deploy`.
