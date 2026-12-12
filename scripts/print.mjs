@@ -5,10 +5,12 @@
  * النتيجة: public/Bilal-Abusalim-Portfolio-EN.pdf و -AR.pdf  +  public/og-en.jpg و og-ar.jpg
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import sharp from 'sharp';
+import QRCode from 'qrcode';
 import { site } from '../src/content/site.js';
 import { works } from '../src/content/works.js';
 
@@ -30,9 +32,9 @@ const pad = (n) => String(n).padStart(2, '0');
 const host = site.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const T = {
   en: { portfolio: 'Portfolio', about: 'About', lead: 'What I lead', brands: 'Brands I work with', toolkit: 'Toolkit', page: 'Page',
-    thanks: ['Thanks for', 'watching.'], watch: 'Watch every video with sound, full screen:', more: 'Selected work', video: 'Video' },
+    thanks: ['Thanks for', 'watching.'], watch: 'Watch every video with sound, full screen:', more: 'Selected work', video: 'Video', scan: 'Scan to open the full showcase' },
   ar: { portfolio: 'ملف الأعمال', about: 'نبذة', lead: 'مجالات أقودها', brands: 'علامات تجارية أعمل معها', toolkit: 'الأدوات', page: 'صفحة',
-    thanks: ['شكراً', 'على المشاهدة.'], watch: 'شاهد كل الفيديوهات بالصوت وبملء الشاشة:', more: 'أعمال مختارة', video: 'فيديو' },
+    thanks: ['شكراً', 'على المشاهدة.'], watch: 'شاهد كل الفيديوهات بالصوت وبملء الشاشة:', more: 'أعمال مختارة', video: 'فيديو', scan: 'امسح الرمز لفتح العرض الكامل' },
 };
 const clientOf = (w, l) => (typeof w.client === 'object' ? w.client[l] || w.client.en : w.client || '');
 const nameOf = (x, l) => (typeof x === 'string' ? x : x[l] || x.en);
@@ -108,6 +110,10 @@ h2 sup { font-size: 26px; color: var(--mute); font-weight: 500; vertical-align: 
 .end .big { font-size: 200px; line-height: ${l === 'ar' ? '1.2' : '.92'}; font-weight: 600; letter-spacing: ${l === 'ar' ? '0' : '-.055em'}; }
 .end .big span { display: block; color: var(--mute); }
 .end .watch { margin-top: 64px; font-size: 26px; color: var(--mute); }
+.qr { position: absolute; bottom: 110px; ${l === 'ar' ? 'left' : 'right'}: 110px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-decoration: none; }
+.qr__code { display: block; width: 300px; height: 300px; padding: 26px; border-radius: 28px; background: var(--fg); box-shadow: 0 0 0 1px var(--line), 0 30px 80px -20px rgba(212,255,63,.18); }
+.qr__code svg { display: block; width: 100%; height: 100%; }
+.qr__cap { font-size: 18px; color: var(--mute); }
 .end .watch a { display: inline-block; margin-top: 10px; font-size: 44px; color: var(--fg); text-decoration: none; border-bottom: 3px solid var(--accent); padding-bottom: 4px; direction: ltr; }
 `;
 
@@ -117,7 +123,9 @@ function workCard(w, l, wpx, hpx) {
   return `<div class="work" style="width:${wpx}px"><div class="im" style="height:${hpx}px"><img src="${img(w)}" alt="">${badge}</div><div><p class="t">${esc(w.title[l] || w.title.en)}</p><p class="s">${esc(clientOf(w, l))}${w.year ? ` · ${w.year}` : ''}</p></div></div>`;
 }
 
-function pages(l) {
+async function pages(l) {
+  const siteLink = `${site.url}/${l === 'ar' ? 'ar/' : ''}`;
+  const qr = await QRCode.toString(siteLink, { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#0b0b0cff', light: '#00000000' } });
   const t = T[l];
   const name = site.name[l];
   const featured = works.filter((w) => w.featured && media[w.media]).sort((a, b) => (+a.featured || 9) - (+b.featured || 9));
@@ -140,24 +148,24 @@ function pages(l) {
     <p class="eyebrow" style="margin-top:40px">${t.toolkit}</p><div class="chips">${site.tools.map((x) => `<span>${esc(x)}</span>`).join('')}</div>${bot()}</section>`);
 
   // 3 what I lead
-  list.push(`<section class="p">${top(t.lead)}<h2 style="margin-top:40px">${t.lead}</h2><div class="rows">${site.expertise.map((e, i) => `<div class="row"><span class="n">${pad(i + 1)}</span><h3>${esc(e[l])}</h3><p>${esc(e.d[l])}</p></div>`).join('')}</div>${bot()}</section>`);
+  list.push(`<section class="p">${top(t.portfolio)}<h2 style="margin-top:40px">${t.lead}</h2><div class="rows">${site.expertise.map((e, i) => `<div class="row"><span class="n">${pad(i + 1)}</span><h3>${esc(e[l])}</h3><p>${esc(e.d[l])}</p></div>`).join('')}</div>${bot()}</section>`);
 
   // 4 brands
-  list.push(`<section class="p">${top(t.brands)}<h2 style="margin-top:40px">${t.brands}</h2><div class="brands">${site.clients.map((c) => `<span>${esc(nameOf(c, l))}</span>`).join('')}</div>${bot()}</section>`);
+  list.push(`<section class="p">${top(t.portfolio)}<h2 style="margin-top:40px">${t.brands}</h2><div class="brands">${site.clients.map((c) => `<span>${esc(nameOf(c, l))}</span>`).join('')}</div>${bot()}</section>`);
 
   // work pages per category
   site.categories.forEach((cat, ci) => {
     const items = works.filter((w) => w.category === cat.id && media[w.media]);
     if (!items.length) return;
     const allVideo = items.every((w) => media[w.media].kind === 'video');
-    const head = (k) => `<div class="head"><h2>${esc(cat[l])}<sup>${pad(items.length)}</sup></h2>${k ? `<span class="n">${k}</span>` : ''}</div>`;
+    const head = (k) => `<div class="head"><h2>${esc(cat[l])}<sup>${pad(items.length)}</sup></h2>${k ? `<span class="n" dir="ltr">${k}</span>` : ''}</div>`;
     const note = allVideo || items.some((w) => media[w.media].kind === 'video') ? `<p class="note">${t.watch} <a href="${site.url}/${l === 'ar' ? 'ar/' : ''}#work">${host}</a></p>` : '';
     if (!allVideo) {
       // images: 3 per page, large
       for (let i = 0; i < items.length; i += 3) {
         const chunk = items.slice(i, i + 3);
         const pageNo = items.length > 3 ? `${Math.floor(i / 3) + 1} / ${Math.ceil(items.length / 3)}` : '';
-        list.push(`<section class="p">${top(`${pad(ci + 1)} — ${cat[l]}`)}<div style="margin-top:28px">${head(pageNo)}</div><div class="works">${chunk.map((w) => workCard(w, l, 496, 620)).join('')}</div>${bot()}</section>`);
+        list.push(`<section class="p">${top(`${pad(ci + 1)} — ${t.more}`)}<div style="margin-top:28px">${head(pageNo)}</div><div class="works">${chunk.map((w) => workCard(w, l, 496, 620)).join('')}</div>${bot()}</section>`);
       }
       return;
     }
@@ -165,15 +173,15 @@ function pages(l) {
     const land = items.filter((w) => media[w.media].w >= media[w.media].h);
     if (!land.length) {
       const wpx = Math.floor((1744 - 28 * (items.length - 1)) / items.length);
-      list.push(`<section class="p">${top(`${pad(ci + 1)} — ${cat[l]}`)}<div style="margin-top:28px">${head('')}</div><div class="works">${items.map((w) => workCard(w, l, wpx, Math.min(540, Math.round(wpx * 16 / 9)))).join('')}</div>${note}${bot()}</section>`);
+      list.push(`<section class="p">${top(`${pad(ci + 1)} — ${t.more}`)}<div style="margin-top:28px">${head('')}</div><div class="works">${items.map((w) => workCard(w, l, wpx, Math.min(540, Math.round(wpx * 16 / 9)))).join('')}</div>${note}${bot()}</section>`);
     } else {
       const cards = [...portrait.map((w) => workCard(w, l, 300, 533)), ...land.map((w) => workCard(w, l, 660, 371))].join('');
-      list.push(`<section class="p">${top(`${pad(ci + 1)} — ${cat[l]}`)}<div style="margin-top:28px">${head('')}</div><div class="works">${cards}</div>${note}${bot()}</section>`);
+      list.push(`<section class="p">${top(`${pad(ci + 1)} — ${t.more}`)}<div style="margin-top:28px">${head('')}</div><div class="works">${cards}</div>${note}${bot()}</section>`);
     }
   });
 
   // closing
-  list.push(`<section class="p end"><div class="glow"></div><p class="eyebrow">${esc(name)} — ${esc(site.title[l])}</p><p class="big" style="margin-top:30px">${t.thanks[0]}<span>${t.thanks[1]}</span></p><p class="watch">${t.watch}<br><a href="${site.url}/${l === 'ar' ? 'ar/' : ''}">${host}</a></p></section>`);
+  list.push(`<section class="p end"><div class="glow"></div><p class="eyebrow">${esc(name)} — ${esc(site.title[l])}</p><p class="big" style="margin-top:30px">${t.thanks[0]}<span>${t.thanks[1]}</span></p><p class="watch">${t.watch}<br><a href="${siteLink}">${host}</a></p><a class="qr" href="${siteLink}"><span class="qr__code">${qr}</span><span class="qr__cap">${t.scan}</span></a></section>`);
   return list.join('\n');
 }
 
@@ -192,18 +200,23 @@ function ogCard(l) {
   </style></head><body><div class="glow"></div>${covers}<div class="og"><span class="mark">${esc(site.first[l][0])}</span><h1>${esc(site.first[l])}<span class="l2">${esc(site.last[l])}</span></h1><p class="role">${esc(site.title[l])}</p><p class="roles">${site.roles[l].map(esc).join('  ·  ')}</p></div></body></html>`;
 }
 
-const run = (args) => execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', `--user-data-dir=${path.join(TMP, 'profile')}`, '--virtual-time-budget=15000', ...args], { stdio: 'pipe' });
+const PROFILE = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-print-')); // fresh, signed-out profile each run
+const fresh = (p, t0) => { if (!fs.existsSync(p) || fs.statSync(p).mtimeMs < t0) throw new Error('not written: ' + p); };
+const run = (args) => execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', `--user-data-dir=${PROFILE}`, '--virtual-time-budget=15000', ...args], { stdio: 'pipe' });
 
 for (const l of ['en', 'ar']) {
-  const doc = `<!doctype html><html lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${esc(site.name[l])} — ${esc(T[l].portfolio)}</title><base href="${pathToFileURL(PUB).href}/"><style>${css(l)}</style></head><body>${pages(l)}</body></html>`;
+  const doc = `<!doctype html><html lang="${l}" dir="${l === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${esc(site.name[l])} — ${esc(T[l].portfolio)}</title><base href="${pathToFileURL(PUB).href}/"><style>${css(l)}</style></head><body>${await pages(l)}</body></html>`;
   const html = path.join(TMP, `pdf-${l}.html`);
   fs.writeFileSync(html, doc);
   const out = path.join(PUB, `Bilal-Abusalim-Portfolio-${l.toUpperCase()}.pdf`);
+  const t0 = Date.now() - 1000;
   run(['--no-pdf-header-footer', `--print-to-pdf=${out}`, pathToFileURL(html).href]);
+  fresh(out, t0);
   const og = path.join(TMP, `og-${l}.html`);
   fs.writeFileSync(og, ogCard(l));
   const png = path.join(TMP, `og-${l}.png`);
   run([`--screenshot=${png}`, '--window-size=1200,630', '--force-device-scale-factor=1', pathToFileURL(og).href]);
+  fresh(png, t0);
   await sharp(png).resize(1200, 630, { fit: 'cover', position: 'top' }).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(PUB, `og-${l}.jpg`));
   console.log(`✓ ${l}: ${path.basename(out)} (${(fs.statSync(out).size / 1048576).toFixed(1)} MB) + og-${l}.jpg`);
 }
