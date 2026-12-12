@@ -433,3 +433,11 @@ if (bar && !CSS.supports('animation-timeline: scroll()')) {
   const upd = () => { bar.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})`; };
   addEventListener('scroll', upd, { passive: true }); upd();
 }
+
+/* offline-friendly: cache pages and images once seen (handy when showing work on a weak connection) */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  addEventListener('load', () => {
+    const root = new URL('./', $('link[rel="manifest"]')?.href || location.href).href;
+    navigator.serviceWorker.register(root + 'sw.js', { scope: root }).catch(() => {});
+  });
+}
