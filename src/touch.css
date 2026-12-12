@@ -133,3 +133,4 @@
 .feed__count { position: absolute; z-index: 3; top: calc(24px + env(safe-area-inset-top)); left: 50%; translate: -50% 0; font-size: 13px; letter-spacing: .08em; color: rgba(242, 240, 235, .75); font-variant-numeric: tabular-nums; direction: ltr; pointer-events: none; }
 .feed__sound { transition: opacity .3s; }
 .feed.is-img .feed__sound { opacity: 0; pointer-events: none; }
+.feed__item.is-land video { max-width: none; object-fit: contain; }
