@@ -284,3 +284,8 @@ html:not(.js) .loader, html.seen .loader { display: none; }
 .outro__pdf small { font-size: 12px; opacity: .7; direction: ltr; unicode-bidi: isolate; }
 .outro__pdf:hover { color: var(--fg); border-color: var(--fg); }
 .outro__links { align-items: center; gap: 10px 22px; }
+
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+@media (max-width: 699px) and (max-height: 760px) { .hero__title { margin: 3vh 0 1.5vh; } .hero__reels { margin-bottom: 18px; } }

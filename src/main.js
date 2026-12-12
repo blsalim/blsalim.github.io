@@ -172,7 +172,7 @@ if (fine && !reduced) {
 const lb = $('.lb'), stage = $('.lb__stage');
 let list = [], idx = 0;
 // 1080p on tablets/desktops; on phones only when the connection is known to be fast
-const hd = () => !conn.saveData && (!conn.effectiveType || conn.effectiveType === '4g') && Math.max(innerWidth, innerHeight) * (devicePixelRatio || 1) >= 1400 && (Math.min(innerWidth, innerHeight) >= 700 || conn.downlink >= 8);
+const hd = () => !conn.saveData && (!conn.effectiveType || conn.effectiveType === '4g') && Math.max(innerWidth, innerHeight) * (devicePixelRatio || 1) >= 1400 && Math.min(innerWidth, innerHeight) >= 700;
 function show(i, from = 0) {
   idx = (i + list.length) % list.length;
   const c = list[idx];
@@ -333,7 +333,7 @@ if (dock) {
     es.forEach((e) => seen.set(e.target, e.isIntersecting));
     dock.classList.toggle('is-on', ![...seen.values()].some(Boolean));
   });
-  [$('.hero'), $('.outro')].forEach((x) => x && dio.observe(x));
+  [$('.hero__cta'), $('.outro')].forEach((x) => x && dio.observe(x));
 }
 
 /* hero reels on touch: start centred on the 2nd card */

@@ -19,6 +19,7 @@ import ffmpegPath from 'ffmpeg-static';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const RAW = path.join(ROOT, 'raw');
+const PREVIEW_AT = { 'motion-design-03': [0.5, 2.4] };
 const OUT = path.join(ROOT, 'public', 'media');
 const DB = path.join(ROOT, 'src', 'content', 'media.json');
 const IMG_W = [480, 960, 1600, 2400];
@@ -88,8 +89,9 @@ for (const f of files) {
   const poster = await responsive(frame, dir, POSTER_W, 'poster-');
   fs.rmSync(frame);
   // 4s silent preview loop (hover / in-view autoplay)
-  const start = Math.max(0, Math.min(p.duration * 0.25, p.duration - 4.5));
-  ff(['-ss', start.toFixed(2), '-t', '4', '-i', src, '-an', '-vf', `${scale(360)},fps=30`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(dir, 'preview.mp4')]);
+  // per-video preview window [start, length] where the default (25%, 4s) misses the best moment
+  const [start, len] = PREVIEW_AT[slug] || [Math.max(0, Math.min(p.duration * 0.25, p.duration - 4.5)), 4];
+  ff(['-ss', start.toFixed(2), '-t', String(len), '-i', src, '-an', '-vf', `${scale(360)},fps=30`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(dir, 'preview.mp4')]);
   // full versions
   const audio = p.audio ? ['-c:a', 'aac', '-b:a', '128k'] : ['-an'];
   const enc = (s, crf, max, name) => ff(['-i', src, '-vf', scale(s), '-c:v', 'libx264', '-preset', 'medium', '-profile:v', 'high', '-crf', String(crf), '-maxrate', max, '-bufsize', String(parseInt(max) * 2) + 'k', '-pix_fmt', 'yuv420p', ...audio, '-movflags', '+faststart', path.join(dir, name)]);

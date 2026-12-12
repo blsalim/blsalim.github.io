@@ -77,7 +77,9 @@ export function renderHead(lang, P) {
   const og = `${site.url}/og-${lang}.jpg`;
   const url = lang === 'ar' ? `${site.url}/ar/` : `${site.url}/`;
   const ld = { '@context': 'https://schema.org', '@type': 'Person', name: site.name.en, alternateName: site.name.ar, url: site.url, jobTitle: site.title.en, knowsAbout: ['Graphic Design', 'Video Production', 'Motion Graphics', 'Marketing'], address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' }, sameAs: Object.values(site.profiles).filter(Boolean) };
-  return `<title>${esc(name)} — ${esc(site.title[lang])}</title>
+  const toAr = lang === 'en' ? `<script>try{if(!localStorage.lang&&/^ar\b/i.test(navigator.language||''))location.replace('ar/'+location.hash)}catch(e){}</script>
+    ` : '';
+  return `${toAr}<title>${esc(name)} — ${esc(site.title[lang])}</title>
     <meta name="description" content="${esc(desc)}">
     <link rel="canonical" href="${url}">
     <link rel="alternate" hreflang="en" href="${site.url}/"><link rel="alternate" hreflang="ar" href="${site.url}/ar/"><link rel="alternate" hreflang="x-default" href="${site.url}/">
