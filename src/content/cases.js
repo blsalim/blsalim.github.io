@@ -33,7 +33,7 @@ export const cases = [
       { k: { en: 'Reach', ar: 'الوصول' }, v: '' },
       { k: { en: 'Engagement', ar: 'التفاعل' }, v: '' },
     ],
-    works: ['design-01', 'design-02'],
+    works: ['longi-x10-conditions', 'longi-x10-efficiency'],
   },
   {
     slug: 'teqani',
@@ -41,27 +41,27 @@ export const cases = [
     year: 2026,
     title: { en: 'Teqani App Launch', ar: 'إطلاق تطبيق Teqani' },
     lede: {
-      en: 'A full launch kit for a new study app: tease it, launch it, then show how it works.',
-      ar: 'حزمة إطلاق كاملة لتطبيق دراسي جديد: تشويق، ثم إطلاق، ثم شرح لطريقة الاستخدام.',
+      en: 'A launch kit for a new study app: tease it, launch it, then explain the offers in seconds.',
+      ar: 'حزمة إطلاق لتطبيق دراسي جديد: تشويق، ثم إطلاق، ثم شرح العروض في ثوانٍ.',
     },
     role: { en: 'Design, motion and video editing', ar: 'التصميم والموشن والمونتاج' },
-    deliverables: { en: '3 key visuals · 1 motion explainer · 2 presenter videos', ar: '3 تصاميم رئيسية · فيديو موشن توضيحي · فيديوهان بمقدّم' },
+    deliverables: { en: '3 key visuals · 1 motion explainer · 1 presenter promo', ar: '3 تصاميم رئيسية · فيديو موشن توضيحي · إعلان بمقدّم' },
     challenge: {
-      en: 'Teqani is a learning platform with lessons, an AI study assistant, quizzes and performance reports. Students scroll fast, so the launch had to build interest before release, then explain the app in seconds, not paragraphs.',
-      ar: 'Teqani منصة تعليمية فيها دروس ومساعد ذكي للدراسة واختبارات وتقارير أداء. الطلاب يتصفحون بسرعة، فكان على الإطلاق أن يصنع فضولاً قبل نزول التطبيق، ثم يشرحه في ثوانٍ لا في فقرات.',
+      en: 'Teqani is a study platform for BTEC students. Students scroll fast and hear a lot of noise about their subjects, so the launch had to build interest before release, then explain what they get — clearly and in seconds.',
+      ar: 'Teqani منصة دراسية لطلاب BTEC. الطلاب يتصفحون بسرعة ويسمعون كلاماً كثيراً عن موادهم، فكان على الإطلاق أن يصنع فضولاً قبل نزول التطبيق، ثم يشرح ما يحصلون عليه بوضوح وفي ثوانٍ.',
     },
     solution: {
-      en: 'Three beats in one visual system — deep blue, the Teqani mark, and the phone at the centre. First a teaser (“Big features, coming soon”), then launch visuals with the app in hand and the store badges, then a motion explainer that walks through the AI assistant, quizzes and reports, backed by short presenter videos.',
-      ar: 'ثلاث مراحل بلغة بصرية واحدة: الأزرق العميق، وشعار Teqani، والجوال في قلب التصميم. أولاً تشويق «مزايا ضخمة قريباً»، ثم تصاميم الإطلاق مع التطبيق بين اليدين وأزرار المتاجر، ثم فيديو موشن يمرّ على المساعد الذكي والاختبارات والتقارير، تدعمه فيديوهات قصيرة بمقدّم.',
+      en: 'Three beats in one visual system — deep blue, the Teqani mark, and the phone at the centre. First a teaser (“Big features, coming soon”), then launch visuals with the app in hand and the store badges. Then a motion explainer that answers the rumours about shared subjects and shows one card covering both secondary years, plus a short presenter promo for the free Grade 10 offer.',
+      ar: 'ثلاث مراحل بلغة بصرية واحدة: الأزرق العميق، وشعار Teqani، والجوال في قلب التصميم. أولاً تشويق «مزايا ضخمة قريباً»، ثم تصاميم الإطلاق مع التطبيق بين اليدين وأزرار المتاجر. بعدها فيديو موشن يردّ على الإشاعات حول المواد المشتركة ويعرض بطاقة واحدة تغطي الأول والثاني ثانوي، وإعلان قصير بمقدّم لعرض «العاشر المجاني».',
     },
     result: {
-      en: 'A complete launch kit — 3 key visuals, a motion explainer and 2 presenter videos — speaking with one voice from teaser to tutorial.',
-      ar: 'حزمة إطلاق كاملة — 3 تصاميم رئيسية، وفيديو موشن توضيحي، وفيديوهان بمقدّم — بصوت واحد من التشويق حتى الشرح.',
+      en: 'A launch kit — 3 key visuals, a motion explainer and a presenter promo — speaking with one voice from teaser to offer.',
+      ar: 'حزمة إطلاق — 3 تصاميم رئيسية، وفيديو موشن توضيحي، وإعلان بمقدّم — بصوت واحد من التشويق حتى العرض.',
     },
     results: [
       { k: { en: 'Downloads', ar: 'التحميلات' }, v: '' },
       { k: { en: 'Video views', ar: 'مشاهدات الفيديو' }, v: '' },
     ],
-    works: ['design-03', 'design-07', 'design-04', 'motion-design-03', 'video-editing-05', 'video-editing-04'],
+    works: ['teqani-app-launch', 'teqani-coming-soon', 'teqani-in-your-hand', 'teqani-shared-subjects', 'teqani-free-10th'],
   },
 ];

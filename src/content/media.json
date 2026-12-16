@@ -1,9 +1,22 @@
 {
-  "design-01": {
+  "longi-solis-event": {
+    "kind": "video",
+    "stamp": 1797447098569.3882,
+    "w": 1080,
+    "h": 1920,
+    "duration": 29,
+    "hd": true,
+    "poster": [
+      480,
+      960
+    ],
+    "color": "#080808"
+  },
+  "longi-x10-conditions": {
     "kind": "image",
-    "stamp": 1796631279819.5762,
-    "w": 3840,
-    "h": 4800,
+    "stamp": 1797446641239.994,
+    "w": 4500,
+    "h": 5625,
     "widths": [
       480,
       960,
@@ -12,11 +25,11 @@
     ],
     "color": "#280808"
   },
-  "design-02": {
+  "longi-x10-efficiency": {
     "kind": "image",
-    "stamp": 1796631285351.943,
-    "w": 3840,
-    "h": 4800,
+    "stamp": 1797446641286.304,
+    "w": 4500,
+    "h": 5625,
     "widths": [
       480,
       960,
@@ -25,50 +38,11 @@
     ],
     "color": "#281808"
   },
-  "design-03": {
+  "magictech-dsp602": {
     "kind": "image",
-    "stamp": 1796631290552.2095,
-    "w": 3840,
-    "h": 4799,
-    "widths": [
-      480,
-      960,
-      1600,
-      2400
-    ],
-    "color": "#080818"
-  },
-  "design-04": {
-    "kind": "image",
-    "stamp": 1796631295837.9956,
-    "w": 3840,
-    "h": 4800,
-    "widths": [
-      480,
-      960,
-      1600,
-      2400
-    ],
-    "color": "#080828"
-  },
-  "design-05": {
-    "kind": "image",
-    "stamp": 1796631301408.5986,
-    "w": 3840,
-    "h": 4800,
-    "widths": [
-      480,
-      960,
-      1600,
-      2400
-    ],
-    "color": "#f8f8f8"
-  },
-  "design-06": {
-    "kind": "image",
-    "stamp": 1796631307389.1467,
-    "w": 3840,
-    "h": 4800,
+    "stamp": 1797446641641.7117,
+    "w": 4500,
+    "h": 5625,
     "widths": [
       480,
       960,
@@ -77,35 +51,35 @@
     ],
     "color": "#e8e8e8"
   },
-  "design-07": {
+  "magictech-dsppa-amplifier": {
     "kind": "image",
-    "stamp": 1796631312348.328,
-    "w": 3840,
-    "h": 4800,
+    "stamp": 1797446641404.3787,
+    "w": 4500,
+    "h": 5625,
     "widths": [
       480,
       960,
       1600,
       2400
     ],
-    "color": "#080828"
+    "color": "#181818"
   },
-  "design-08": {
+  "magictech-gvs": {
     "kind": "image",
-    "stamp": 1796631317507.6077,
-    "w": 3840,
-    "h": 4800,
+    "stamp": 1797446641557.8188,
+    "w": 4500,
+    "h": 5625,
     "widths": [
       480,
       960,
       1600,
       2400
     ],
-    "color": "#081818"
+    "color": "#f8f8f8"
   },
-  "motion-design-01": {
+  "magictech-online-store": {
     "kind": "video",
-    "stamp": 1796631253618.809,
+    "stamp": 1797446642182.5847,
     "w": 1920,
     "h": 1080,
     "duration": 42,
@@ -114,76 +88,100 @@
       480,
       960
     ],
-    "color": "#181818"
+    "color": "#080808"
   },
-  "motion-design-02": {
+  "magictech-opening": {
     "kind": "video",
-    "stamp": 1796631257892.5874,
-    "w": 1920,
-    "h": 1080,
-    "duration": 30,
+    "stamp": 1797446641904.303,
+    "w": 1080,
+    "h": 1920,
+    "duration": 41,
     "hd": true,
     "poster": [
       480,
       960
     ],
-    "color": "#3868f8"
+    "color": "#080808"
   },
-  "motion-design-03": {
+  "magictech-showroom-tour": {
     "kind": "video",
-    "stamp": 1797093656677.6033,
+    "stamp": 1797447099863.39,
     "w": 1080,
     "h": 1920,
-    "duration": 30,
+    "duration": 50,
     "hd": true,
     "poster": [
       480,
       960
+    ],
+    "color": "#b80808"
+  },
+  "technomedia-break-the-ad": {
+    "kind": "image",
+    "stamp": 1797446641330.9956,
+    "w": 4500,
+    "h": 5625,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "color": "#0808b8"
+  },
+  "technomedia-digital-presence": {
+    "kind": "image",
+    "stamp": 1797446641439.0308,
+    "w": 1080,
+    "h": 1350,
+    "widths": [
+      480,
+      960
+    ],
+    "color": "#080838"
+  },
+  "technomedia-uj-graduation": {
+    "kind": "image",
+    "stamp": 1797446641512.5735,
+    "w": 4500,
+    "h": 5625,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "color": "#1818f8"
+  },
+  "teqani-app-launch": {
+    "kind": "image",
+    "stamp": 1797446641370.663,
+    "w": 4501,
+    "h": 5625,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
     ],
     "color": "#080818"
   },
-  "video-editing-01": {
-    "kind": "video",
-    "stamp": 1796631230060.7385,
-    "w": 1080,
-    "h": 1920,
-    "duration": 35,
-    "hd": true,
-    "poster": [
+  "teqani-coming-soon": {
+    "kind": "image",
+    "stamp": 1797446641593.916,
+    "w": 4500,
+    "h": 5625,
+    "widths": [
       480,
-      960
+      960,
+      1600,
+      2400
     ],
-    "color": "#b8b8a8"
+    "color": "#080828"
   },
-  "video-editing-02": {
+  "teqani-free-10th": {
     "kind": "video",
-    "stamp": 1796631234967.5935,
-    "w": 1080,
-    "h": 1920,
-    "duration": 32,
-    "hd": true,
-    "poster": [
-      480,
-      960
-    ],
-    "color": "#384848"
-  },
-  "video-editing-03": {
-    "kind": "video",
-    "stamp": 1796631241273.486,
-    "w": 1080,
-    "h": 1920,
-    "duration": 55,
-    "hd": true,
-    "poster": [
-      480,
-      960
-    ],
-    "color": "#78c8f8"
-  },
-  "video-editing-04": {
-    "kind": "video",
-    "stamp": 1796631244455.1704,
+    "stamp": 1797446642059.7334,
     "w": 1080,
     "h": 1920,
     "duration": 11,
@@ -194,17 +192,43 @@
     ],
     "color": "#385898"
   },
-  "video-editing-05": {
+  "teqani-in-your-hand": {
+    "kind": "image",
+    "stamp": 1797446641478.5232,
+    "w": 4500,
+    "h": 5625,
+    "widths": [
+      480,
+      960,
+      1600,
+      2400
+    ],
+    "color": "#080828"
+  },
+  "teqani-shared-subjects": {
     "kind": "video",
-    "stamp": 1796631248423.1538,
-    "w": 1080,
-    "h": 1920,
-    "duration": 23,
+    "stamp": 1797446642277.954,
+    "w": 1920,
+    "h": 1080,
+    "duration": 30,
     "hd": true,
     "poster": [
       480,
       960
     ],
-    "color": "#383838"
+    "color": "#3868f8"
+  },
+  "uj-graduation-film": {
+    "kind": "video",
+    "stamp": 1797447099201.6711,
+    "w": 1080,
+    "h": 1920,
+    "duration": 27,
+    "hd": true,
+    "poster": [
+      480,
+      960
+    ],
+    "color": "#080808"
   }
 }

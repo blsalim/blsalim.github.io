@@ -19,7 +19,7 @@ import ffmpegPath from 'ffmpeg-static';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const RAW = path.join(ROOT, 'raw');
-const PREVIEW_AT = { 'motion-design-03': [0.5, 2.4] };
+const PREVIEW_AT = { 'uj-graduation-film': [9.3, 4], 'longi-solis-event': [18.3, 4], 'magictech-opening': [0.3, 4], 'magictech-showroom-tour': [22, 4], 'teqani-free-10th': [0, 4], 'magictech-online-store': [0.3, 4], 'teqani-shared-subjects': [10.5, 4] };
 const OUT = path.join(ROOT, 'public', 'media');
 const DB = path.join(ROOT, 'src', 'content', 'media.json');
 const IMG_W = [480, 960, 1600, 2400];
@@ -39,7 +39,8 @@ function probe(file) {
   let [w, h] = v ? [+v[1], +v[2]] : [1920, 1080];
   if (rot) [w, h] = [h, w];
   const br = txt.match(/bitrate: (\d+) kb\/s/);
-  return { duration: d ? +d[1] * 3600 + +d[2] * 60 + +d[3] : 0, w, h, audio: /Stream.*Audio:/.test(txt), h264: /Video: h264/.test(txt), kbps: br ? +br[1] : 99999 };
+  const fr = txt.match(/([\d.]+) fps/);
+  return { duration: d ? +d[1] * 3600 + +d[2] * 60 + +d[3] : 0, w, h, audio: /Stream.*Audio:/.test(txt), h264: /Video: h264/.test(txt), kbps: br ? +br[1] : 99999, fps: fr ? +fr[1] : 30 };
 }
 const hex = ({ r, g, b }) => '#' + [r, g, b].map((x) => x.toString(16).padStart(2, '0')).join('');
 
@@ -94,12 +95,15 @@ for (const f of files) {
   ff(['-ss', start.toFixed(2), '-t', String(len), '-i', src, '-an', '-vf', `${scale(360)},fps=30`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(dir, 'preview.mp4')]);
   // full versions
   const audio = p.audio ? ['-c:a', 'aac', '-b:a', '128k'] : ['-an'];
-  const enc = (s, crf, max, name) => ff(['-i', src, '-vf', scale(s), '-c:v', 'libx264', '-preset', 'medium', '-profile:v', 'high', '-crf', String(crf), '-maxrate', max, '-bufsize', String(parseInt(max) * 2) + 'k', '-pix_fmt', 'yuv420p', ...audio, '-movflags', '+faststart', path.join(dir, name)]);
+  // 50/60 fps sources are halved to 25/30 fps: same look on the web, twice the bits per frame
+  const fps = p.fps > 31 ? `,fps=${(p.fps / 2).toFixed(3)}` : '';
+  const enc = (s, crf, max, name) => ff(['-i', src, '-vf', scale(s) + fps, '-c:v', 'libx264', '-preset', 'slow', '-profile:v', 'high', '-crf', String(crf), '-maxrate', max, '-bufsize', String(parseInt(max) * 2) + 'k', '-pix_fmt', 'yuv420p', ...audio, '-movflags', '+faststart', path.join(dir, name)]);
   enc(Math.min(720, short), 24, '2500k', '720.mp4');
   const hd = short >= 1000;
   // 1080: keep the original stream untouched when it is already light H.264 (best quality, no re-encode)
   if (hd && p.h264 && short <= 1080 && p.kbps <= 8000) ff(['-i', src, '-map', '0:v:0', '-map', '0:a?', '-c', 'copy', '-movflags', '+faststart', path.join(dir, '1080.mp4')]);
-  else if (hd) enc(1080, 23, '5000k', '1080.mp4');
+  // keep every 1080 file under ~24 MB: cap the bitrate by duration (max 5 Mbps)
+  else if (hd) enc(1080, 22, Math.max(2500, Math.min(5000, Math.floor((24 * 8192) / p.duration) - 200)) + 'k', '1080.mp4');
   db[slug] = { kind: 'video', stamp, w: p.w, h: p.h, duration: Math.round(p.duration), hd, poster: poster.widths, color: poster.color };
 }
 // drop entries whose raw file is gone

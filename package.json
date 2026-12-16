@@ -9,7 +9,8 @@
     "media": "node scripts/media.mjs",
     "deploy": "node scripts/deploy.mjs",
     "og": "node scripts/og.mjs",
-    "print": "node scripts/print.mjs"
+    "print": "node scripts/print.mjs",
+    "domain": "node scripts/use-domain.mjs"
   },
   "keywords": [],
   "author": "",
