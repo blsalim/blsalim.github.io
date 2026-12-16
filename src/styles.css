@@ -259,11 +259,13 @@ html:not(.js) .loader, html.seen .loader { display: none; }
 .lb[open] { display: grid; animation: lbIn .45s var(--ease); }
 .lb::backdrop { background: transparent; }
 @keyframes lbIn { from { opacity: 0; } }
-.lb__stage { position: relative; min-width: 0; display: grid; place-items: center; padding: clamp(12px, 2vw, 28px); min-height: 0; touch-action: pan-y; }
+.lb__stage { grid-area: 1 / 1; position: relative; min-width: 0; display: grid; place-items: center; padding: clamp(12px, 2vw, 28px); min-height: 0; touch-action: pan-y; }
 .lb__stage > * { max-width: 100%; max-height: calc(100svh - 110px); width: auto; height: auto; border-radius: 12px; animation: lbMedia .55s var(--ease); background: #000; }
 .lb__stage video { max-height: calc(100svh - 110px); }
+/* fit media to the stage itself (the caption bar can be taller than 110px on small phones) */
+@supports (container-type: size) { .lb__stage { container-type: size; } .lb__stage > *, .lb__stage video { max-height: 100cqh; max-width: 100cqw; } }
 @keyframes lbMedia { from { opacity: 0; transform: scale(.96); } }
-.lb__bar { min-width: 0; display: flex; align-items: center; gap: 16px; padding: 14px var(--pad) calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.lb__bar { grid-area: 2 / 1; min-width: 0; display: flex; align-items: center; gap: 16px; padding: 14px var(--pad) calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .lb__info { flex: 1; min-width: 0; }
 .lb__title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lb__sub, .lb__count { color: var(--mute); font-size: 13px; }
