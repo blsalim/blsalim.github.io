@@ -330,7 +330,7 @@ const dock = $('.dock');
 if (dock) {
   const seen = new Map();
   const dio = new IntersectionObserver((es) => {
-    es.forEach((e) => seen.set(e.target, e.isIntersecting));
+    es.forEach((e) => seen.set(e.target, e.isIntersecting || (e.target.matches('.hero__cta') && e.boundingClientRect.top > 0)));
     dock.classList.toggle('is-on', ![...seen.values()].some(Boolean));
   });
   [$('.hero__cta'), $('.outro')].forEach((x) => x && dio.observe(x));

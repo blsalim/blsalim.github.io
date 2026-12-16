@@ -1,6 +1,6 @@
 // Keeps the site usable on weak connections: pages = network first (fallback to cache),
 // images/fonts/code = cache, refreshed in the background. Videos stream from the network.
-const V = 'v5';
+const V = 'v6';
 self.addEventListener('install', (e) => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
